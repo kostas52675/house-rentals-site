@@ -1488,3 +1488,8 @@ textarea:focus-visible,
         column-gap: 0;
     }
 }
+
+/* Το μεγάλο email σπάει γραμμή στο κινητό αντί να κόβεται. */
+.emailLink {
+    overflow-wrap: anywhere;
+}
