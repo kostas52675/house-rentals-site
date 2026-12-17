@@ -692,7 +692,7 @@ button:hover{
     border-radius: 20px;
 }
 .unit-best-badge--rented {
-    background: #C98A3E;
+    background: #9A6324;
 }
 .unit-card--rented .unit-thumb {
     filter: grayscale(35%);
@@ -1292,11 +1292,11 @@ button:hover{
     width: fit-content;
 }
 .admin-status-pill--rented {
-    background: #C98A3E;
+    background: #9A6324;
     color: white;
 }
 .admin-status-pill--available {
-    background: #4E8A63;
+    background: #3F7552;
     color: white;
 }
 .admin-toggle-btn {
