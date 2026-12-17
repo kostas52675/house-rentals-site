@@ -1562,3 +1562,29 @@ main[tabindex]:focus-visible {
     justify-content: center;
     margin: 36px 0 10px;
 }
+
+/* Μενού πάνω πάνω στην αρχική (uxslop 18/12): το υπόλοιπο hero μένει κεντραρισμένο από κάτω. */
+.hero-content > .navbar:first-child {
+    margin-top: 16px;
+    margin-bottom: auto;
+}
+.hero-content > .navbar:first-child + #titleBox {
+    margin-top: auto;
+}
+.hero-content > :last-child {
+    margin-bottom: auto;
+}
+.all-rented-notice p { margin: 0 0 10px; }
+.all-rented-notice__title {
+    font-size: 1.15em;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+.all-rented-notice__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 14px 0 4px !important;
+}
+.all-rented-notice__actions .hero-cta { color: #FFFFFF; }
