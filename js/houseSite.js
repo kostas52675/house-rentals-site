@@ -165,6 +165,23 @@ async function renderPropertyGrid() {
 
   const overrides = await getUnitStatusOverrides();
 
+  // Όταν δεν υπάρχει κανένα ελεύθερο διαμέρισμα, λέμε στον επισκέπτη τι να κάνει.
+  const totalAvailable = Object.entries(locations)
+    .flatMap(([key, loc]) => unitsWithStatusOverrides(loc, key, overrides))
+    .filter((u) => !u.rented).length;
+  let notice = document.getElementById('allRentedNotice');
+  if (totalAvailable === 0) {
+    if (!notice) {
+      notice = document.createElement('p');
+      notice.id = 'allRentedNotice';
+      notice.className = 'all-rented-notice';
+      notice.innerHTML = 'Αυτή τη στιγμή όλα τα διαμερίσματα είναι νοικιασμένα. Διάλεξε περιοχή και πάτησε «Ενημέρωση όταν ελευθερωθεί» για να πάρεις email μόλις αδειάσει κάποιο, ή <a href="https://wa.me/306944252287" target="_blank" rel="noopener">ρώτα μας στο WhatsApp</a>.';
+      grid.parentNode.insertBefore(notice, grid);
+    }
+  } else if (notice) {
+    notice.remove();
+  }
+
   grid.innerHTML = Object.entries(locations).map(([key, loc]) => {
     const units = unitsWithStatusOverrides(loc, key, overrides);
     const slides = [loc.photo, ...loc.gallery];

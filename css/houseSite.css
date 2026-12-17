@@ -1495,3 +1495,20 @@ textarea:focus-visible,
 .emailLink {
     overflow-wrap: anywhere;
 }
+
+/* Μήνυμα όταν όλα τα διαμερίσματα είναι νοικιασμένα. */
+.all-rented-notice {
+    max-width: 680px;
+    margin: 0 auto 28px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: rgba(111, 143, 166, 0.16);
+    border: 1px solid rgba(111, 143, 166, 0.4);
+    color: #E7ECEF;
+    text-align: center;
+    line-height: 1.5;
+}
+.all-rented-notice a {
+    color: #FFFFFF;
+    font-weight: 600;
+}
