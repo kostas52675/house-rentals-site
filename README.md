@@ -88,7 +88,9 @@ Connect the repo to Netlify. Build settings are read from `netlify.toml`. Add th
 - [ ] **Edit from the admin panel:** change prices, add or remove apartments, view waitlists.
 - [ ] **Stronger spam protection:** add a CAPTCHA (e.g. Cloudflare Turnstile or hCaptcha). The current rate limiter is in memory and resets on every cold start.
 - [ ] **Admin auth:** currently a single shared password in an env var. Multiple admins would need real auth (e.g. Supabase Auth).
-- [ ] **Photos per apartment** and an image gallery.
+- [ ] **Photos per apartment** and an image gallery. The generic internet photos were removed from the carousels on 17/12/2026; real interior photos go into each area's `gallery` in `js/houseSite.js`.
 - [ ] **Verified sender domain in Resend**, so emails are not sent from `onboarding@resend.dev`.
-- [ ] Consistent UI language (currently mixed Greek/English), an accessibility pass, and SEO meta tags.
+- [x] Greek title and menu, accessibility pass (axe-core: 0 WCAG A/AA issues on all pages, keyboard search and dialogs), SEO meta tags, Open Graph previews, robots.txt, sitemap.xml, Greek 404 page (17/12/2026).
+- [ ] Fill in the `[ΣΥΜΠΛΗΡΩΣΕ]` placeholders on the About and Services pages (years, number of properties, lease terms, what rent includes, repairs, move-in).
+- [ ] Lighter hero video for desktop (currently 15 MB; phones no longer download it).
 - [ ] Tests for the Netlify Functions.
