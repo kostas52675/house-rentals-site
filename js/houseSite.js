@@ -424,13 +424,18 @@ if (input) {
   const searchContainer = document.querySelector('.search-container');
   const searchSubmit = document.getElementById('searchSubmit');
 
+  // Αναζήτηση χωρίς τόνους και με λατινικά: «κορ», «Κόρ», «kormpi» βρίσκουν το Κόρμπι.
+  function normalizeText(s) {
+    return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  }
+
   function getFilteredUnits(query) {
-    const q = query.trim().toLowerCase();
+    const q = normalizeText(query);
     const maxPrice = parseFloat(maxPriceInput.value) || Infinity;
     const minSqm = parseFloat(minSqmInput.value) || 0;
 
     return allUnits.filter((u) =>
-      (q === '' || u.name.toLowerCase().includes(q)) &&
+      (q === '' || normalizeText(u.name).includes(q) || u.key.includes(q)) &&
       u.price <= maxPrice &&
       u.sqm >= minSqm
     );
@@ -448,6 +453,8 @@ if (input) {
     items.forEach((u) => {
       const li = document.createElement('li');
       li.className = 'result-card';
+      li.tabIndex = 0;
+      li.setAttribute('role', 'link');
       const floorText = u.floor ? ` · ${u.floor}` : '';
       const statusTag = u.rented
         ? '<span class="result-status result-status--rented">Ενοικιασμένο</span>'
@@ -463,8 +470,10 @@ if (input) {
           <div class="result-meta">${u.sqm} τ.μ.${floorText}</div>
         </div>
         <span class="result-cta">Δες περισσότερα →</span>`;
-      li.addEventListener('click', () => {
-        window.location.href = `${u.page}#${u.anchor}`;
+      const go = () => { window.location.href = `${u.page}#${u.anchor}`; };
+      li.addEventListener('click', go);
+      li.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
       });
       list.appendChild(li);
     });
@@ -476,10 +485,36 @@ if (input) {
     list.style.display = 'block';
   }
 
-  input.addEventListener('keyup', runSearch);
+  input.addEventListener('input', runSearch);
   input.addEventListener('focus', runSearch);
-  input.addEventListener('blur', () => {
-    setTimeout(() => { list.style.display = 'none'; }, 150);
+  // Η λίστα κλείνει μόνο όταν η εστίαση φύγει από όλη την αναζήτηση,
+  // ώστε με Tab ή βελάκια να φτάνεις στα αποτελέσματα.
+  searchContainer.addEventListener('focusout', (e) => {
+    if (e.relatedTarget && searchContainer.contains(e.relatedTarget)) return;
+    setTimeout(() => {
+      if (!searchContainer.contains(document.activeElement)) list.style.display = 'none';
+    }, 150);
+  });
+
+  // Πληκτρολόγιο: βελάκι κάτω/πάνω ανάμεσα στα αποτελέσματα, Esc κλείνει.
+  function resultCards() {
+    return Array.from(list.querySelectorAll('.result-card'));
+  }
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') {
+      const first = resultCards()[0];
+      if (first) { e.preventDefault(); list.style.display = 'block'; first.focus(); }
+    } else if (e.key === 'Escape') {
+      list.style.display = 'none';
+    }
+  });
+  list.addEventListener('keydown', (e) => {
+    const cards = resultCards();
+    const i = cards.indexOf(document.activeElement);
+    if (i === -1) return;
+    if (e.key === 'ArrowDown' && cards[i + 1]) { e.preventDefault(); cards[i + 1].focus(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); (cards[i - 1] || input).focus(); }
+    else if (e.key === 'Escape') { input.focus(); list.style.display = 'none'; }
   });
   // Το mousedown μέσα στη λίστα κάνει blur στο input ΠΡΙΝ καν
   // ολοκληρωθεί το click στο αποτέλεσμα (race condition — γι'
