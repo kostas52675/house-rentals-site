@@ -545,6 +545,7 @@ if (input) {
   filterToggle.addEventListener('click', (e) => {
     e.stopPropagation();
     filterPanel.style.display = (filterPanel.style.display === 'flex') ? 'none' : 'flex';
+    filterToggle.setAttribute('aria-expanded', String(filterPanel.style.display === 'flex'));
     searchContainer.classList.toggle('is-open', filterPanel.style.display === 'flex');
     list.style.display = 'none';
     searchContainer.classList.remove('is-open');
@@ -552,6 +553,7 @@ if (input) {
 
   document.getElementById('applyFilters').addEventListener('click', () => {
     filterPanel.style.display = 'none';
+    filterToggle.setAttribute('aria-expanded', 'false');
     searchContainer.classList.toggle('is-open', filterPanel.style.display === 'flex');
     runSearch();
     searchContainer.classList.add('is-open');
@@ -561,6 +563,7 @@ if (input) {
     if (!e.target.closest('.search-container')) {
       list.style.display = 'none';
       filterPanel.style.display = 'none';
+      filterToggle.setAttribute('aria-expanded', 'false');
     }
   });
 
@@ -577,6 +580,7 @@ if (input) {
     const insideFilterArea = e.target === filterToggle || filterToggle.contains(e.target) || filterPanel.contains(e.target);
     if (!insideFilterArea && filterPanel.style.display === 'flex') {
       filterPanel.style.display = 'none';
+      filterToggle.setAttribute('aria-expanded', 'false');
       searchContainer.classList.remove('is-open');
     }
   });
