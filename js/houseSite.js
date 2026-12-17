@@ -175,7 +175,7 @@ async function renderPropertyGrid() {
       notice = document.createElement('p');
       notice.id = 'allRentedNotice';
       notice.className = 'all-rented-notice';
-      notice.innerHTML = 'Αυτή τη στιγμή όλα τα διαμερίσματα είναι νοικιασμένα. Διάλεξε περιοχή και πάτησε «Ενημέρωση όταν ελευθερωθεί» για να πάρεις email μόλις αδειάσει κάποιο, ή <a href="https://wa.me/306944252287" target="_blank" rel="noopener">ρώτα μας στο WhatsApp</a>.';
+      notice.innerHTML = 'Αυτή τη στιγμή όλα τα διαμερίσματα είναι νοικιασμένα. Διάλεξε περιοχή και πάτησε «Ενημέρωση όταν ελευθερωθεί» για να πάρεις email μόλις αδειάσει κάποιο, ή <a href="https://wa.me/306944252287?text=%CE%93%CE%B5%CE%B9%CE%B1%20%CF%83%CE%B1%CF%82!%20%CE%95%CE%BD%CE%B4%CE%B9%CE%B1%CF%86%CE%AD%CF%81%CE%BF%CE%BC%CE%B1%CE%B9%20%CE%B3%CE%B9%CE%B1%20%CE%AD%CE%BD%CE%B1%20%CE%B4%CE%B9%CE%B1%CE%BC%CE%AD%CF%81%CE%B9%CF%83%CE%BC%CE%B1." target="_blank" rel="noopener">ρώτα μας στο WhatsApp</a>.';
       grid.parentNode.insertBefore(notice, grid);
     }
   } else if (notice) {
