@@ -742,7 +742,11 @@ function ensureWaitlistModal() {
   return overlay;
 }
 
+// Το κουμπί που άνοιξε το παράθυρο, για να επιστρέψει εκεί η εστίαση.
+let waitlistReturnFocus = null;
+
 function openWaitlistModal({ unitId, locationName, unitLabel }) {
+  waitlistReturnFocus = document.activeElement;
   const overlay = ensureWaitlistModal();
   const form = overlay.querySelector('.waitlist-form');
   form.reset();
@@ -766,8 +770,11 @@ function openWaitlistModal({ unitId, locationName, unitLabel }) {
 
 function closeWaitlistModal() {
   if (!waitlistModalEl) return;
+  if (!waitlistModalEl.classList.contains('is-open')) return;
   waitlistModalEl.classList.remove('is-open');
   document.body.classList.remove('waitlist-modal-open');
+  if (waitlistReturnFocus && document.contains(waitlistReturnFocus)) waitlistReturnFocus.focus();
+  waitlistReturnFocus = null;
 }
 
 document.addEventListener('click', (e) => {
@@ -782,6 +789,16 @@ document.addEventListener('click', (e) => {
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeWaitlistModal();
+  // Με Tab η εστίαση μένει μέσα στο ανοιχτό παράθυρο.
+  if (e.key === 'Tab' && waitlistModalEl && waitlistModalEl.classList.contains('is-open')) {
+    const focusables = Array.from(waitlistModalEl.querySelectorAll('button, input, a[href], textarea, select'))
+      .filter((el) => !el.disabled && el.offsetParent !== null && el.tabIndex !== -1);
+    if (focusables.length === 0) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
 });
 
 renderPropertyGrid();
