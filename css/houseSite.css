@@ -45,9 +45,11 @@ body{
 }
 
 @media (max-width: 768px) {
-    .hero-image {
+    .hero-image,
+    .hero-image.mobile-fallback {
         min-height: 60vh;
-        background-image: linear-gradient(rgba(10, 16, 22, 0.42), rgba(10, 16, 22, 0.52)), url('/assets/images/athens_lycabettus_still.webp');
+        /* Μικρότερη έκδοση (70 KB αντί 330 KB) για κινητά. */
+        background-image: linear-gradient(rgba(10, 16, 22, 0.42), rgba(10, 16, 22, 0.52)), url('/assets/images/athens_lycabettus_still-mobile.webp');
         background-position: center center;
         background-size: cover;
     }
