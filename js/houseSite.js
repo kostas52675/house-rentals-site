@@ -4,6 +4,10 @@
 // Home page, σελίδες τοποθεσιών και search/filters διαβάζουν
 // όλα από εδώ, ώστε τα νούμερα να είναι πάντα συνεπή.
 // ============================================================
+// ΣΗΜΕΙΩΣΗ: οι παρακάτω είναι γενικές φωτογραφίες από το internet,
+// ΟΧΙ τα δικά μας διαμερίσματα, γι' αυτό δεν εμφανίζονται πια.
+// ΛΕΙΠΟΥΝ: αληθινές φωτογραφίες εσωτερικού για κάθε διαμέρισμα.
+// Όταν έρθουν, μπαίνουν στο gallery κάθε περιοχής παρακάτω.
 const STOCK_PHOTOS = [
   '/assets/images/1000_resize052-min-e1680869637857.jpg',
   '/assets/images/Brand-New-Homes-for-Rent.webp',
@@ -15,7 +19,7 @@ const locations = {
     name: 'Ηλιούπολη',
     address: 'Ζακύνθου 15',
     photo: '/assets/images/front-photo1.webp',
-    gallery: [STOCK_PHOTOS[0], STOCK_PHOTOS[1]],
+    gallery: [], // TODO: αληθινές φωτογραφίες εσωτερικού
     page: '/pages/ilioupoli.html',
     units: [
       { sqm: 40, price: 350, floor: 'Ισόγειο μπροστά', rented: true },
@@ -26,7 +30,7 @@ const locations = {
     name: 'Αργυρούπολη',
     address: 'Θήρας 98, ΤΚ 16451',
     photo: '/assets/images/argyroupoliHome.png',
-    gallery: [STOCK_PHOTOS[1], STOCK_PHOTOS[2]],
+    gallery: [], // TODO: αληθινές φωτογραφίες εσωτερικού
     page: '/pages/argyroupoli.html',
     units: [
       { sqm: 75, price: 700, floor: '2ος Όροφος', rented: true },
@@ -40,7 +44,7 @@ const locations = {
     address: '25ης Μαρτίου 1-7, Βάρη, ΤΚ 16672',
     coords: { lat: 37.8346083, lng: 23.8202131 },
     photo: '/assets/images/kormpiHome.png',
-    gallery: [STOCK_PHOTOS[2], STOCK_PHOTOS[0]],
+    gallery: [], // TODO: αληθινές φωτογραφίες εσωτερικού
     page: '/pages/kormpi.html',
     units: [
       { sqm: 35, price: 275, floor: 'Ισόγειο', rented: true },
@@ -53,7 +57,7 @@ const locations = {
     name: 'Βύρωνας',
     address: 'Μεσολογγίου 41, ΤΚ 16231',
     photo: '/assets/images/vyronasHome.png',
-    gallery: [STOCK_PHOTOS[0], STOCK_PHOTOS[2]],
+    gallery: [], // TODO: αληθινές φωτογραφίες εσωτερικού
     page: '/pages/vyronas.html',
     units: [
       { sqm: 42, price: 400, floor: '', rented: true },
@@ -204,6 +208,18 @@ function initCarousels() {
     const prevBtn = card.querySelector('.carousel-prev');
     const nextBtn = card.querySelector('.carousel-next');
 
+    // Μία μόνο φωτογραφία: χωρίς βελάκια, τελίτσες και Tab στάση.
+    if (slides.length < 2) {
+      prevBtn.remove();
+      nextBtn.remove();
+      dotsContainer.remove();
+      track.removeAttribute('tabindex');
+      track.removeAttribute('role');
+      track.removeAttribute('aria-label');
+      bindCardCta(card);
+      return;
+    }
+
     dotsContainer.innerHTML = '';
     slides.forEach((_, i) => {
       const dot = document.createElement('button');
@@ -236,13 +252,17 @@ function initCarousels() {
       else if (e.key === 'ArrowRight') { e.preventDefault(); goBy(1); }
     });
 
-    const cta = card.querySelector('.property-cta');
-    if (cta) {
-      cta.addEventListener('click', () => {
-        window.location.href = cta.dataset.href;
-      });
-    }
+    bindCardCta(card);
   });
+}
+
+function bindCardCta(card) {
+  const cta = card.querySelector('.property-cta');
+  if (cta) {
+    cta.addEventListener('click', () => {
+      window.location.href = cta.dataset.href;
+    });
+  }
 }
 
 // ============================================================
