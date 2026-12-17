@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /pages/admin.html
+Disallow: /thank-you.html
+
+Sitemap: https://housingdim.netlify.app/sitemap.xml
