@@ -322,7 +322,7 @@ async function renderLocationPage(key) {
       : -1;
 
     grid.innerHTML = liveUnits.map((u, i) => {
-      const pricePerSqm = (u.price / u.sqm).toFixed(2);
+      const pricePerSqm = (u.price / u.sqm).toFixed(2).replace('.', ','); // ελληνική μορφή: 9,33
       const isBest = i === bestIndex && !u.rented;
       const floorLabel = u.floor || `Διαμέρισμα ${i + 1}`;
       const badge = u.rented
