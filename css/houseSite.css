@@ -1532,3 +1532,24 @@ textarea:focus-visible,
 body.waitlist-modal-open .contact-fab {
     display: none;
 }
+
+/* «Μετάβαση στο περιεχόμενο»: φαίνεται μόνο όταν πατάς Tab. */
+.skip-link {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 1000;
+    background: #F2C14E;
+    color: #14202A;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.skip-link:focus {
+    top: 12px;
+}
+main[tabindex]:focus,
+main[tabindex]:focus-visible {
+    outline: none;
+}
