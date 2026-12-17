@@ -1520,3 +1520,10 @@ textarea:focus-visible,
     text-underline-offset: 6px;
     text-decoration-thickness: 2px;
 }
+
+/* Παράδειγμα μέσα στα πεδία: πιο ανοιχτό γκρι για να διαβάζεται. */
+.contact-form textarea::placeholder,
+.contact-form input::placeholder {
+    color: #AEBBC4;
+    opacity: 1;
+}
