@@ -151,7 +151,8 @@ function locationSummaryText(loc) {
   const { min: minSqm, max: maxSqm } = minMax(loc.units.map((u) => u.sqm));
   const sqmText = minSqm === maxSqm ? `${minSqm} τ.μ.` : `${minSqm}–${maxSqm} τ.μ.`;
   const unitText = loc.units.length === 1 ? '1 διαμέρισμα' : `${loc.units.length} διαμερίσματα`;
-  return `${unitText} · ${sqmText} · από ${minPrice}€/μήνα`;
+  // \u00A0 και \u2060: να μη σπάει η γραμμή μέσα στο «από 300€/μήνα» στο κινητό.
+  return `${unitText} · ${sqmText.replace(' τ.μ.', '\u00A0τ.μ.')} · από\u00A0${minPrice}€/\u2060μήνα`;
 }
 
 // ============================================================
