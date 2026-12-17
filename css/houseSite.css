@@ -1527,3 +1527,8 @@ textarea:focus-visible,
     color: #AEBBC4;
     opacity: 1;
 }
+
+/* Το πλωτό κουμπί WhatsApp δεν σκεπάζει το παράθυρο «Ενημέρωσέ με». */
+body.waitlist-modal-open .contact-fab {
+    display: none;
+}
