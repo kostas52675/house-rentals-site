@@ -176,7 +176,7 @@ async function renderPropertyGrid() {
     return `
       <article class="property-card">
         <div class="property-carousel">
-          <div class="carousel-track">${slidesHtml}</div>
+          <div class="carousel-track" tabindex="0" role="region" aria-label="Φωτογραφίες ${loc.name}, με τα βελάκια αλλάζει φωτογραφία">${slidesHtml}</div>
           <button type="button" class="carousel-arrow carousel-prev" aria-label="Προηγούμενη φωτογραφία">‹</button>
           <button type="button" class="carousel-arrow carousel-next" aria-label="Επόμενη φωτογραφία">›</button>
           <div class="carousel-dots"></div>
@@ -223,15 +223,17 @@ function initCarousels() {
     }
     track.addEventListener('scroll', updateActiveDot);
 
-    prevBtn.addEventListener('click', () => {
+    function goBy(step) {
       const currentIndex = Math.round(track.scrollLeft / track.clientWidth);
-      const prevIndex = (currentIndex - 1 + slides.length) % slides.length;
-      track.scrollTo({ left: track.clientWidth * prevIndex, behavior: 'smooth' });
-    });
-    nextBtn.addEventListener('click', () => {
-      const currentIndex = Math.round(track.scrollLeft / track.clientWidth);
-      const nextIndex = (currentIndex + 1) % slides.length;
-      track.scrollTo({ left: track.clientWidth * nextIndex, behavior: 'smooth' });
+      const target = (currentIndex + step + slides.length) % slides.length;
+      track.scrollTo({ left: track.clientWidth * target, behavior: 'smooth' });
+    }
+    prevBtn.addEventListener('click', () => goBy(-1));
+    nextBtn.addEventListener('click', () => goBy(1));
+    // Πληκτρολόγιο: Tab στις φωτογραφίες και μετά βελάκι αριστερά/δεξιά.
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goBy(-1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); goBy(1); }
     });
 
     const cta = card.querySelector('.property-cta');
@@ -256,7 +258,7 @@ async function renderLocationPage(key) {
   const overrides = await getUnitStatusOverrides();
   const liveUnits = unitsWithStatusOverrides(loc, key, overrides);
 
-  document.title = `${loc.name} - House Rentals`;
+  document.title = `${loc.name} - Ενοικιάσεις Διαμερισμάτων`;
 
   const heroPhoto = document.querySelector('.location-hero-photo');
   if (heroPhoto) {
