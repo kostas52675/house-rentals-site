@@ -28,6 +28,12 @@ body{
        position:absolute + 100%/100%, όχι με υπερμέγεθος. */
 }
 
+.hero-image.mobile-fallback {
+    background-image: linear-gradient(rgba(10, 16, 22, 0.42), rgba(10, 16, 22, 0.52)), url('/assets/images/athens_lycabettus_still.webp');
+    background-position: center center;
+    background-size: cover;
+}
+
 .hero-image .hero-video {
     position: absolute;
     top: 0;

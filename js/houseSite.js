@@ -29,7 +29,7 @@ const locations = {
   argyroupoli: {
     name: 'Αργυρούπολη',
     address: 'Θήρας 98, ΤΚ 16451',
-    photo: '/assets/images/argyroupoliHome.png',
+    photo: '/assets/images/argyroupoliHome.webp',
     gallery: [], // TODO: αληθινές φωτογραφίες εσωτερικού
     page: '/pages/argyroupoli.html',
     units: [
@@ -43,7 +43,7 @@ const locations = {
     name: 'Κόρμπι',
     address: '25ης Μαρτίου 1-7, Βάρη, ΤΚ 16672',
     coords: { lat: 37.8346083, lng: 23.8202131 },
-    photo: '/assets/images/kormpiHome.png',
+    photo: '/assets/images/kormpiHome.webp',
     gallery: [], // TODO: αληθινές φωτογραφίες εσωτερικού
     page: '/pages/kormpi.html',
     units: [
@@ -56,7 +56,7 @@ const locations = {
   vyronas: {
     name: 'Βύρωνας',
     address: 'Μεσολογγίου 41, ΤΚ 16231',
-    photo: '/assets/images/vyronasHome.png',
+    photo: '/assets/images/vyronasHome.webp',
     gallery: [], // TODO: αληθινές φωτογραφίες εσωτερικού
     page: '/pages/vyronas.html',
     units: [
@@ -540,14 +540,25 @@ if (input) {
 
 const heroVideo = document.querySelector('.hero-video');
 const isMobileDevice = window.matchMedia('(max-width: 768px)').matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+// Χωρίς video και όταν ο χρήστης ζητά λιγότερη κίνηση ή εξοικονόμηση δεδομένων.
+const skipHeroVideo = isMobileDevice
+  || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  || (navigator.connection && navigator.connection.saveData);
 
 if (heroVideo) {
-  if (isMobileDevice) {
+  if (skipHeroVideo) {
     heroVideo.pause();
     heroVideo.removeAttribute('autoplay');
     heroVideo.style.display = 'none';
     heroVideo.closest('.hero-image')?.classList.add('mobile-fallback');
   } else {
+    // Η πηγή μπαίνει μόνο εδώ, ώστε τα κινητά να μην κατεβάζουν τα 15 MB.
+    const heroSource = heroVideo.querySelector('source[data-src]');
+    if (heroSource) {
+      heroSource.src = heroSource.dataset.src;
+      heroVideo.load();
+    }
+    heroVideo.autoplay = true;
     heroVideo.muted = true;
     heroVideo.playsInline = true;
     heroVideo.setAttribute('playsinline', 'true');
