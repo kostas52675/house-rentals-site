@@ -1458,3 +1458,33 @@ button:hover{
 @media (max-width: 900px) {
     .footercontent .contact-apps { justify-content: center; }
 }
+
+/* ============================================================
+   ΠΡΟΣΒΑΣΙΜΟΤΗΤΑ (17/12/2026): καθαρό περίγραμμα όταν κάποιος
+   κινείται με το πληκτρολόγιο (Tab). Με το ποντίκι δεν φαίνεται.
+   ============================================================ */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+    outline: 3px solid #F2C14E;
+    outline-offset: 2px;
+}
+.carousel-dot:focus-visible,
+.carousel-track:focus-visible {
+    outline: 3px solid #F2C14E;
+    outline-offset: -3px;
+}
+
+/* Κινητό: το μενού χωράει σε μία γραμμή. */
+@media (max-width: 480px) {
+    .navbar a {
+        padding: 12px 6px;
+        font-size: 0.9em;
+    }
+    .navbar ul {
+        column-gap: 0;
+    }
+}
