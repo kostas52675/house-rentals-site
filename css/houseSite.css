@@ -1553,3 +1553,12 @@ main[tabindex]:focus,
 main[tabindex]:focus-visible {
     outline: none;
 }
+
+/* Κουμπιά στο τέλος των σελίδων Ποιοι είμαστε / Υπηρεσίες. */
+.page-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin: 36px 0 10px;
+}
