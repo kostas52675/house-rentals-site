@@ -1318,3 +1318,121 @@ button:hover{
 .admin-message--success {
     color: #7FBF8E;
 }
+/* ============================================================
+   UX ΒΕΛΤΙΩΣΕΙΣ (Δεκ 2026) — άμεση επικοινωνία (τηλ./WhatsApp/
+   Viber), καθαρό μήνυμα στο hero, ενότητα αξιοπιστίας.
+   ============================================================ */
+.hero-tagline {
+    max-width: 620px;
+    margin: 18px auto 0;
+    padding: 0 16px;
+    text-align: center;
+    font-size: 1.15em;
+    line-height: 1.5;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+.hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #3D5A73;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    transition: background-color .2s ease;
+}
+.hero-cta:hover { background-color: #6F8FA6; }
+.hero-cta--secondary { background-color: #1E8E4E; }
+.hero-cta--secondary:hover { background-color: #25A85D; }
+
+.trust-section {
+    max-width: 1100px;
+    margin: 70px auto 0;
+    padding: 0 24px;
+    text-align: center;
+}
+.trust-section h2 {
+    color: #E7ECEF;
+    font-family: Georgia, serif;
+    font-size: 2em;
+    margin: 0 0 28px;
+}
+.trust-list {
+    list-style: none;
+    margin: 0 0 32px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+.trust-item {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 24px 20px;
+    color: #E7ECEF;
+}
+.trust-item i { font-size: 1.8em; color: #9FC0D8; margin-bottom: 12px; display: block; }
+.trust-item strong { display: block; font-size: 1.1em; margin-bottom: 6px; }
+.trust-item p { margin: 0; color: #AEBBC4; line-height: 1.5; }
+
+.contact-link { color: #E7ECEF; text-decoration: none; }
+.contact-link:hover { text-decoration: underline; }
+.contact-link i { width: 1.2em; }
+.contact-apps { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 !important; }
+.contact-app {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    color: #fff !important;
+    text-decoration: none !important;
+    font-size: .95em;
+}
+.contact-app--whatsapp { background-color: #1E8E4E; }
+.contact-app--viber { background-color: #6B4FBB; }
+.contact-app:hover { filter: brightness(1.12); }
+
+.unit-cta-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.unit-cta i { margin-right: 4px; }
+.unit-cta--whatsapp { background-color: #1E8E4E; }
+.unit-cta--whatsapp:hover { background-color: #25A85D; }
+.unit-cta--secondary { background-color: transparent; border: 1px solid #6F8FA6; }
+.unit-cta--secondary:hover { background-color: rgba(111, 143, 166, 0.25); }
+
+.contact-fab {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #1E8E4E;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-weight: 600;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.contact-fab i { font-size: 1.4em; }
+.contact-fab:hover { background-color: #25A85D; }
+@media (max-width: 600px) {
+    .contact-fab span { display: none; }
+    .contact-fab { padding: 14px; }
+}
+@media (max-width: 900px) {
+    .footercontent .contact-apps { justify-content: center; }
+}

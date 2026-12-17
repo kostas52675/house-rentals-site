@@ -85,6 +85,30 @@ const allUnits = Object.entries(locations).flatMap(([key, loc]) =>
 // είναι διαθέσιμο (π.χ. τοπικό άνοιγμα του HTML χωρίς `netlify
 // dev`), σιωπηλά κρατάμε τα στατικά rented flags.
 let unitStatusOverridesPromise = null;
+// ============================================================
+// ΕΠΙΚΟΙΝΩΝΙΑ — WhatsApp link με έτοιμο μήνυμα και πλωτό κουμπί
+// WhatsApp σε κάθε σελίδα, ώστε ο επισκέπτης να μιλά με τον
+// ιδιοκτήτη με ένα πάτημα (ιδίως από κινητό).
+// ============================================================
+const CONTACT_MOBILE_INTL = "306944252287";
+
+function whatsappLink(message) {
+  return "https://wa.me/" + CONTACT_MOBILE_INTL + (message ? "?text=" + encodeURIComponent(message) : "");
+}
+
+function injectContactFab() {
+  if (document.querySelector(".contact-fab")) return;
+  const a = document.createElement("a");
+  a.className = "contact-fab";
+  a.href = whatsappLink("Γεια σας! Ενδιαφέρομαι για ένα διαμέρισμα.");
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.setAttribute("aria-label", "Στείλτε μας μήνυμα στο WhatsApp");
+  a.innerHTML = "<i class=\"fa-brands fa-whatsapp\" aria-hidden=\"true\"></i><span>Μήνυμα</span>";
+  document.body.appendChild(a);
+}
+injectContactFab();
+
 function getUnitStatusOverrides() {
   if (!unitStatusOverridesPromise) {
     unitStatusOverridesPromise = fetch('/api/units-status')
@@ -269,7 +293,11 @@ async function renderLocationPage(key) {
       const unitLabelText = `${floorLabel}, ${u.sqm} τ.μ.`;
       const cta = u.rented
         ? `<button type="button" class="unit-cta unit-cta--waitlist" data-waitlist-unit="${unitAnchor}" data-location-name="${loc.name}" data-unit-label="${unitLabelText}">Ενημέρωση όταν ελευθερωθεί</button>`
-        : `<a class="unit-cta" href="mailto:konstantinosdimopoulos4@gmail.com?subject=${encodeURIComponent(`Ενδιαφέρομαι για διαμέρισμα ${u.sqm}τ.μ. στην περιοχή ${loc.name} (${floorLabel})`)}">Ρωτήστε για αυτό</a>`;
+        : `<div class="unit-cta-row">
+            <a class="unit-cta unit-cta--whatsapp" href="${whatsappLink(`Γεια σας! Θα ήθελα να κλείσω επίσκεψη για το διαμέρισμα ${u.sqm} τ.μ. στην περιοχή ${loc.name} (${floorLabel}, ${u.price}€/μήνα).`)}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Κλείσε επίσκεψη</a>
+            <a class="unit-cta unit-cta--secondary" href="tel:+306944252287"><i class="fa-solid fa-phone" aria-hidden="true"></i> Κλήση</a>
+            <a class="unit-cta unit-cta--secondary" href="mailto:konstantinosdimopoulos4@gmail.com?subject=${encodeURIComponent(`Ενδιαφέρομαι για διαμέρισμα ${u.sqm}τ.μ. στην περιοχή ${loc.name} (${floorLabel})`)}"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email</a>
+          </div>`;
       return `
         <article class="unit-card${isBest ? ' unit-card--best' : ''}${u.rented ? ' unit-card--rented' : ''}" id="${unitAnchor}">
           ${badge}

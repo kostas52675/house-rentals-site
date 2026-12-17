@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="el">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +7,7 @@
     <title>House Rentals - Ενοικιάσεις Διαμερισμάτων Αθήνα</title>
     <meta name="description" content="11 διαμερίσματα προς ενοικίαση σε Ηλιούπολη, Αργυρούπολη, Κόρμπι και Βύρωνα. Βρες το επόμενο σπίτι σου με φίλτρα τιμής και τετραγωνικών.">
     <script src="https://kit.fontawesome.com/932a3871a1.js" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="/css/houseSite.css?v=20260916-hero-noflash">
+    <link rel="stylesheet" href="/css/houseSite.css?v=20261217-ux">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=search,tune" />
     <link href="https://fonts.googleapis.com/css2?family=Lexend&display=swap" rel="stylesheet">
 </head>
@@ -24,6 +24,11 @@
             <div id="titleBox">
             <h1 id="title">House Rentals</h1>
             </div>
+            <p class="hero-tagline">Διαμερίσματα προς ενοικίαση απευθείας από τον ιδιοκτήτη, σε Ηλιούπολη, Αργυρούπολη, Κόρμπι και Βύρωνα. Χωρίς μεσιτικά.</p>
+            <div class="hero-actions">
+                <a class="hero-cta" href="#propertyGrid">Δες τα διαμερίσματα</a>
+                <a class="hero-cta hero-cta--secondary" href="https://wa.me/306944252287" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Ρώτα στο WhatsApp</a>
+            </div>
             <br>
             <nav class="navbar">
                 <ul>
@@ -36,18 +41,18 @@
             <br>
             <form action="">
                 <div class="search-container">
-                    <input class="search-input" id="searchbar" type="search" placeholder="Search..." name="search" autocomplete="off">
-                    <button type="button" id="searchSubmit"><span class="material-symbols-outlined">search</span></button>
-                    <button type="button" id="filterToggle"><span class="material-symbols-outlined">tune</span></button>
+                    <input class="search-input" id="searchbar" type="search" placeholder="Αναζήτηση περιοχής..." aria-label="Αναζήτηση περιοχής" name="search" autocomplete="off">
+                    <button type="button" id="searchSubmit" aria-label="Αναζήτηση"><span class="material-symbols-outlined">search</span></button>
+                    <button type="button" id="filterToggle" aria-label="Φίλτρα"><span class="material-symbols-outlined">tune</span></button>
                     <ul id="list"></ul>
                     <div id="filterPanel">
-                        <label>max price (€)</label>
-                        <input type="number" id="maxPrice" placeholder="e.g., 500 €">
+                        <label for="maxPrice">Μέγιστη τιμή (€)</label>
+                        <input type="number" id="maxPrice" placeholder="π.χ. 500 €">
 
-                        <label>min area (m²)</label>
-                        <input type="number" id="minSqm" placeholder="e.g., 40 m²">
+                        <label for="minSqm">Ελάχιστο εμβαδόν (τ.μ.)</label>
+                        <input type="number" id="minSqm" placeholder="π.χ. 40 τ.μ.">
 
-                        <button type="button" id="applyFilters">Apply</button>
+                        <button type="button" id="applyFilters">Εφαρμογή</button>
                     </div>
                 </div> 
             </form>
@@ -58,10 +63,32 @@
     </div>
     <main>
         <section class="locations-header">
-            <h2>Find Your Next Home</h2>
-            <p>Discover homes in the areas you love</p>
+            <h2>Βρες το επόμενο σπίτι σου</h2>
+            <p>Διάλεξε περιοχή και δες τιμές, τετραγωνικά και διαθεσιμότητα</p>
         </section>
         <div class="property-grid" id="propertyGrid"></div>
+
+        <section class="trust-section" aria-labelledby="trustTitle">
+            <h2 id="trustTitle">Γιατί να νοικιάσεις από εμάς</h2>
+            <ul class="trust-list">
+                <li class="trust-item">
+                    <i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i>
+                    <strong>Χωρίς μεσιτικά τέλη</strong>
+                    <p>Νοικιάζεις απευθείας από τον ιδιοκτήτη, χωρίς προμήθεια μεσίτη.</p>
+                </li>
+                <li class="trust-item">
+                    <i class="fa-solid fa-comments" aria-hidden="true"></i>
+                    <strong>Μιλάς κατευθείαν μαζί μας</strong>
+                    <p>Τηλέφωνο, WhatsApp ή Viber, χωρίς μεσάζοντες και καθυστερήσεις.</p>
+                </li>
+                <li class="trust-item">
+                    <i class="fa-solid fa-house-circle-check" aria-hidden="true"></i>
+                    <strong>Οικογενειακή επιχείρηση</strong>
+                    <p>Ξέρουμε προσωπικά κάθε διαμέρισμα που νοικιάζουμε, και τους ενοικιαστές μας.</p>
+                </li>
+            </ul>
+            <a class="hero-cta" href="/pages/contactHouse.html">Κλείσε επίσκεψη</a>
+        </section>
     </main>
     <br>
     <br>
@@ -70,7 +97,12 @@
     <div class="footercontent">
         <div class="footer-section">
             <h3>Επικοινωνία/Contact us</h3>
-            <p>📞 +30 210 9654724</p>
+            <p><a class="contact-link" href="tel:+302109654724"><i class="fa-solid fa-phone"></i> 210 965 4724</a></p>
+            <p><a class="contact-link" href="tel:+306944252287"><i class="fa-solid fa-mobile-screen"></i> 694 425 2287</a></p>
+            <p class="contact-apps">
+              <a class="contact-app contact-app--whatsapp" href="https://wa.me/306944252287" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+              <a class="contact-app contact-app--viber" href="viber://chat?number=%2B306944252287"><i class="fa-brands fa-viber"></i> Viber</a>
+            </p>
             <a class="emailLink" href="mailto:konstantinosdimopoulos4@gmail.com">email us</a>
         </div>
 
@@ -84,16 +116,14 @@
             </ul>
         </div>
     </div>
-    <h3>Ακολουθήστε μας</h3>
+    <h3>Ακολουθήστε μας στο Instagram</h3>
     <div class="icons">
-        <a href="https://facebook.com" target="_blank"><i class="fa-brands fa-facebook"></i></a>
-        <a href="https://www.instagram.com/kostas_dimo/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-        <a href="https://twitter.com" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+        <a href="https://www.instagram.com/kostas_dimo/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
     </div>
     <div class="footer-bottom">
         <p>&copy; 2026 Ενοικιάσεις Σπιτιών. Με επιφύλαξη παντός δικαιώματος.</p>
     </div>
 </footer>
-    <script src="/js/houseSite.js?v=20260916-hero-noflash"></script>
+    <script src="/js/houseSite.js?v=20261217-ux"></script>
 </body>
 </html>
