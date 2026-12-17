@@ -189,7 +189,7 @@ async function renderPropertyGrid() {
         <div class="property-info">
           <h3>${loc.name}</h3>
           <p class="property-specs">${locationSummaryText(loc)}</p>
-          <button type="button" class="property-cta" data-href="${loc.page}">Δείτε Όλα</button>
+          <button type="button" class="property-cta" data-href="${loc.page}">Δες τα διαμερίσματα</button>
         </div>
       </article>`;
   }).join('');
@@ -691,7 +691,7 @@ function ensureWaitlistModal() {
       if (!res.ok) throw new Error(data.error || 'Κάτι πήγε στραβά.');
 
       form.reset();
-      messageEl.textContent = 'Ευχαριστούμε! Θα σας ενημερώσουμε μόλις ελευθερωθεί — ελέγξτε το email σας για επιβεβαίωση.';
+      messageEl.textContent = 'Ευχαριστούμε! Θα σας ενημερώσουμε μόλις ελευθερωθεί. Ελέγξτε το email σας για επιβεβαίωση.';
       messageEl.classList.add('waitlist-form-message--success');
       submitBtn.textContent = 'Έτοιμο ✓';
       setTimeout(closeWaitlistModal, 3000);
@@ -722,7 +722,7 @@ function openWaitlistModal({ unitId, locationName, unitLabel }) {
   messageEl.className = 'waitlist-form-message';
 
   overlay.querySelector('.waitlist-modal-subtitle').textContent =
-    `${unitLabel ? unitLabel + ' — ' : ''}${locationName}`;
+    `${unitLabel ? unitLabel + ', ' : ''}${locationName}`;
 
   overlay.classList.add('is-open');
   document.body.classList.add('waitlist-modal-open');
