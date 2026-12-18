@@ -867,6 +867,13 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+// Πριν απαντήσει ο server (που μπορεί να αργήσει μερικά δευτερόλεπτα), η αρχική
+// δείχνει ήδη την κατάσταση από τα στατικά δεδομένα, ώστε το hero να μη λέει
+// «Δες τα διαμερίσματα» όταν όλα είναι νοικιασμένα.
+if (document.getElementById('propertyGrid')) {
+  const staticAvailable = Object.values(locations).flatMap((loc) => loc.units).filter((u) => !u.rented).length;
+  setAllRentedMode(staticAvailable === 0);
+}
 renderPropertyGrid();
 
 const pageLocation = document.body.dataset.location;
