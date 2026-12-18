@@ -1588,3 +1588,232 @@ main[tabindex]:focus-visible {
     margin: 14px 0 4px !important;
 }
 .all-rented-notice__actions .hero-cta { color: #FFFFFF; }
+
+/* ============================================================
+   ΣΙΝΕΜΑΤΙΚΟ ΣΤΡΩΜΑ (18/12/2026)
+   Βάση: σχέδιο «Wild Pil» (MotionSites): μια λεπτή γραμμή που
+   ανοίγει σε παράθυρο προς το video. Εδώ: το hero ανοίγει από
+   μια γραμμή σε πλαίσιο με το video της Αθήνας, ο τίτλος
+   εμφανίζεται λέξη λέξη, οι ενότητες ανεβαίνουν απαλά στο scroll.
+   Όλα τα εφέ σβήνουν με prefers-reduced-motion.
+   ============================================================ */
+html { background: #17232D; }
+::selection { background: rgba(242, 193, 78, 0.35); color: #fff; }
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+/* Κόκκος φιλμ πάνω από όλα (δεν πιάνει κλικ). */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hero σε πλαίσιο με στρογγυλές γωνίες. */
+.hero-image {
+    margin: 12px;
+    border-radius: 28px;
+    min-height: calc(100vh - 24px);
+    min-height: calc(100svh - 24px);
+}
+.hero-image .hero-video,
+.hero-image .overlay { border-radius: inherit; }
+/* Αντί για ομοιόμορφο μαύρο: σκοτεινό πάνω (μενού) και κάτω (αναζήτηση), καθαρό στη μέση. */
+.hero-image .overlay {
+    background:
+        linear-gradient(180deg, rgba(8, 13, 18, 0.62) 0%, rgba(8, 13, 18, 0.22) 30%, rgba(8, 13, 18, 0.30) 62%, rgba(8, 13, 18, 0.78) 100%);
+}
+.hero-image .hero-video { opacity: 0; transition: opacity .6s ease; }
+.hero-image .hero-video.is-ready { opacity: 1; }
+
+/* Τίτλος χωρίς «κάψουλα»: μεγάλος, με σκιά αντί για κουτί. */
+.hero-content #titleBox {
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    padding: 0;
+    width: auto;
+}
+.hero-content #title {
+    font-size: clamp(2.6rem, 6.6vw, 6rem);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    font-weight: 400;
+    text-shadow: 0 16px 38px rgba(0, 0, 0, 0.38);
+    margin: 0;
+}
+.hero-eyebrow {
+    margin: 0 0 18px;
+    font-size: 0.78rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.82);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.hero-eyebrow::before,
+.hero-eyebrow::after {
+    content: "";
+    width: 32px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.5);
+}
+.hero-content .hero-tagline {
+    max-width: 38rem;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+}
+
+/* Μενού σαν γυάλινη κάψουλα. */
+.hero-content > .navbar:first-child {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 999px;
+    padding: 4px 8px;
+}
+
+/* Κάρτες: η φωτογραφία μεγαλώνει λίγο στο hover. */
+.carousel-slide, .unit-thumb { transition: transform .7s cubic-bezier(.22,1,.36,1); }
+@media (hover: hover) {
+    .property-card:hover .carousel-slide,
+    .unit-card:hover .unit-thumb { transform: scale(1.05); }
+}
+
+/* --- Κίνηση: μόνο όταν το JS βάλει την κλάση .cine (και όχι με reduced motion) --- */
+@keyframes cineOpen {
+    0%   { clip-path: inset(49.6% 0 49.6% 0 round 28px); }
+    18%  { clip-path: inset(49.6% 0 49.6% 0 round 28px); }
+    55%  { clip-path: inset(38% 0 38% 0 round 28px); }
+    100% { clip-path: inset(0 0 0 0 round 28px); }
+}
+@keyframes cineRise {
+    from { opacity: 0; transform: translateY(24px); filter: blur(8px); }
+    to   { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes cineDrop {
+    from { opacity: 0; transform: translateY(-24px); }
+    to   { opacity: 1; transform: none; }
+}
+.cine .hero-image,
+.cine .location-hero {
+    animation: cineOpen 1.5s cubic-bezier(.4,0,.2,1) both;
+}
+.cine .location-hero { animation-name: cineOpenFlat; }
+@keyframes cineOpenFlat {
+    0%   { clip-path: inset(49.6% 0 49.6% 0); }
+    15%  { clip-path: inset(49.6% 0 49.6% 0); }
+    100% { clip-path: inset(0 0 0 0); }
+}
+/* Μετά το άνοιγμα δεν μένει clip-path (για να φαίνεται η λίστα αναζήτησης). */
+.cine .hero-image.cine-done,
+.cine .location-hero.cine-done { animation: none; clip-path: none; }
+
+.cine .hero-content > .navbar:first-child { animation: cineDrop .8s cubic-bezier(.22,1,.36,1) .95s both; }
+.cine .hero-eyebrow                        { animation: cineRise .8s cubic-bezier(.22,1,.36,1) 1.05s both; }
+.cine .cine-word {
+    display: inline-block;
+    animation: cineRise .9s cubic-bezier(.16,1,.3,1) both;
+    animation-delay: calc(1.15s + var(--i) * 0.12s);
+}
+.cine .hero-tagline                        { animation: cineRise .8s cubic-bezier(.22,1,.36,1) 1.45s both; }
+.cine .hero-actions                        { animation: cineRise .8s cubic-bezier(.22,1,.36,1) 1.58s both; }
+.cine .search-container                    { animation: cineRise .8s cubic-bezier(.22,1,.36,1) 1.7s both; }
+.cine .location-hero-info .cine-word       { animation-delay: calc(.8s + var(--i) * 0.12s); }
+.cine .location-hero-info .location-address,
+.cine .location-hero-info .location-summary { animation: cineRise .8s cubic-bezier(.22,1,.36,1) 1.05s both; }
+
+/* Εμφάνιση στο scroll. */
+.cine .rv {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1);
+    transition-delay: var(--d, 0s);
+}
+.cine .rv.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    .carousel-slide, .unit-thumb { transition: none; }
+}
+
+@media (max-width: 768px) {
+    .hero-image { margin: 8px; border-radius: 22px; min-height: calc(88svh - 16px); }
+    .hero-content #title { font-size: clamp(2.3rem, 10.5vw, 3rem); line-height: 1.02; }
+    .hero-eyebrow { font-size: 0.68rem; letter-spacing: 0.18em; }
+    .hero-eyebrow::before, .hero-eyebrow::after { width: 18px; }
+    .hero-content > .navbar:first-child { padding: 2px 2px; }
+}
+
+/* Οι άλλες σελίδες: ίδιο ύφος (γυάλινο μενού, τίτλος χωρίς κάψουλα, φωτογραφία σε πλαίσιο). */
+body > .navbar {
+    width: fit-content;
+    max-width: calc(100% - 24px);
+    margin: 14px auto 0;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 4px 8px;
+    box-shadow: none;
+}
+body > #titleBox {
+    background: none;
+    box-shadow: none;
+    padding: 8px 16px 0;
+}
+body > #titleBox #title {
+    letter-spacing: -0.02em;
+    font-weight: 400;
+}
+.location-hero {
+    margin: 0 12px;
+    border-radius: 28px;
+}
+.cine .location-hero { animation-name: cineOpenRound; }
+@keyframes cineOpenRound {
+    0%   { clip-path: inset(49.6% 0 49.6% 0 round 28px); }
+    15%  { clip-path: inset(49.6% 0 49.6% 0 round 28px); }
+    100% { clip-path: inset(0 0 0 0 round 28px); }
+}
+/* Λίγο πιο σκούρο πίσω από το κείμενο του hero, για να διαβάζεται πάνω από την πόλη. */
+.hero-content::before {
+    content: "";
+    position: absolute;
+    inset: 22% 8% 18%;
+    z-index: -1;
+    background: radial-gradient(ellipse at center, rgba(8, 13, 18, 0.45), transparent 70%);
+    pointer-events: none;
+}
+/* Αναζήτηση: γυάλινη, όπως το μενού. */
+.hero-content .search-container {
+    background: rgba(20, 32, 42, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+@media (max-width: 768px) {
+    .location-hero { margin: 0 8px; border-radius: 22px; }
+    body > .navbar { padding: 2px; }
+}
+body > .navbar ul,
+.hero-content > .navbar ul { background: transparent; }
+body > .navbar a,
+.hero-content > .navbar a { font-size: 1.02rem; border-radius: 999px; padding: 10px 16px; transition: background-color .2s ease; }
+body > .navbar a:hover,
+.hero-content > .navbar a:hover { background-color: rgba(255, 255, 255, 0.14); }
+@media (max-width: 480px) {
+    body > .navbar a,
+    .hero-content > .navbar a { font-size: .88em; padding: 10px 7px; }
+}
+@media (max-width: 480px) {
+    body > .navbar a,
+    .hero-content > .navbar a { font-size: .84em; padding: 10px 6px; }
+    .hero-content > .navbar:first-child,
+    body > .navbar { padding: 1px 2px; max-width: calc(100vw - 32px); }
+    .hero-eyebrow { font-size: .62rem; letter-spacing: .14em; }
+    .hero-eyebrow::before, .hero-eyebrow::after { display: none; }
+    .hero-content .search-container { width: auto; max-width: calc(100vw - 56px); box-sizing: border-box; }
+}

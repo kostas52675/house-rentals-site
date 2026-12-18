@@ -339,7 +339,7 @@ async function renderLocationPage(key) {
       const floorLabel = u.floor || `Διαμέρισμα ${i + 1}`;
       const badge = u.rented
         ? '<div class="unit-best-badge unit-best-badge--rented">Ενοικιασμένο</div>'
-        : (isBest ? '<div class="unit-best-badge">🏆 Καλύτερη τιμή/τ.μ.</div>' : '');
+        : (isBest ? '<div class="unit-best-badge"><i class="fa-solid fa-trophy" aria-hidden="true"></i> Καλύτερη τιμή/τ.μ.</div>' : '');
       const unitAnchor = `${key}-${i + 1}`;
       const unitLabelText = `${floorLabel}, ${u.sqm} τ.μ.`;
       const cta = u.rented
@@ -838,3 +838,93 @@ renderPropertyGrid();
 
 const pageLocation = document.body.dataset.location;
 if (pageLocation) renderLocationPage(pageLocation);
+
+
+// ============================================================
+// ΣΙΝΕΜΑΤΙΚΟ ΣΤΡΩΜΑ (18/12/2026): άνοιγμα του hero, τίτλος λέξη
+// λέξη, ενότητες που ανεβαίνουν στο scroll. Με prefers-reduced-motion
+// δεν τρέχει τίποτα και η σελίδα φαίνεται κανονικά.
+// ============================================================
+(function cinematic() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+  const root = document.documentElement;
+  root.classList.add('cine');
+
+  // Το video εμφανίζεται απαλά μόλις έχει την πρώτη εικόνα.
+  const video = document.querySelector('.hero-video');
+  if (video) {
+    const show = () => video.classList.add('is-ready');
+    if (video.readyState >= 2) show();
+    video.addEventListener('loadeddata', show);
+    video.addEventListener('playing', show);
+  }
+
+  // Ο τίτλος χωρίζεται σε λέξεις (το κείμενο μένει ίδιο για αναγνώστες οθόνης).
+  function splitWords(el) {
+    if (!el || el.dataset.cineSplit) return;
+    el.dataset.cineSplit = '1';
+    const words = el.textContent.trim().split(/\s+/);
+    el.textContent = '';
+    words.forEach((w, i) => {
+      const span = document.createElement('span');
+      span.className = 'cine-word';
+      span.style.setProperty('--i', i);
+      span.textContent = w;
+      el.appendChild(span);
+      if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+    });
+  }
+  splitWords(document.querySelector('.hero-content #title'));
+
+  // Μετά το άνοιγμα βγαίνει το clip-path, για να μην κόβει τη λίστα αναζήτησης.
+  function finishOpen(el) {
+    if (!el) return;
+    const done = () => el.classList.add('cine-done');
+    el.addEventListener('animationend', (e) => { if (e.target === el) done(); });
+    setTimeout(done, 1800); // και αν δεν έρθει το animationend
+  }
+  finishOpen(document.querySelector('.hero-image'));
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) {
+        en.target.classList.add('is-in');
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  const SELECTOR = [
+    '.locations-header', '.all-rented-notice', '.property-card',
+    '.trust-section > h2', '.trust-item', '.trust-section > .hero-cta',
+    '.unit-card', '.page-content > h2', '.page-content > h3', '.page-content > p',
+    '.value-item', '.building-strip li', '.step', '.page-cta-row', '.footer-section'
+  ].join(',');
+
+  function prepare(scope) {
+    scope.querySelectorAll(SELECTOR).forEach((el) => {
+      if (el.classList.contains('rv')) return;
+      const sibs = Array.from(el.parentNode.children).filter((c) => c.matches(SELECTOR));
+      el.style.setProperty('--d', (Math.min(sibs.indexOf(el), 3) * 0.09) + 's');
+      el.classList.add('rv');
+      io.observe(el);
+    });
+    // Σελίδα περιοχής: ο τίτλος της περιοχής λέξη λέξη και άνοιγμα της φωτογραφίας.
+    const locH = scope.querySelector && scope.querySelector('.location-hero-info h2');
+    if (locH && !locH.dataset.cineSplit) {
+      splitWords(locH);
+      const hero = locH.closest('.location-hero');
+      if (hero) finishOpen(hero);
+    }
+  }
+  prepare(document);
+
+  // Οι κάρτες ξαναζωγραφίζονται όταν έρθει η διαθεσιμότητα από τον server.
+  new MutationObserver((muts) => {
+    muts.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) prepare(n.parentNode || document); }));
+  }).observe(document.body, { childList: true, subtree: true });
+
+  // Στην εκτύπωση εμφανίζονται όλα.
+  window.addEventListener('beforeprint', () => document.querySelectorAll('.rv').forEach((el) => el.classList.add('is-in')));
+})();
