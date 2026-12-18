@@ -193,6 +193,7 @@ async function renderPropertyGrid() {
   } else if (notice) {
     notice.remove();
   }
+  setAllRentedMode(totalAvailable === 0);
 
   grid.innerHTML = Object.entries(locations).map(([key, loc]) => {
     const units = unitsWithStatusOverrides(loc, key, overrides);
@@ -283,6 +284,38 @@ function initCarousels() {
 
     bindCardCta(card);
   });
+}
+
+// Όταν όλα είναι νοικιασμένα (uxslop 18/12): το hero το λέει αμέσως, το κύριο κουμπί
+// γίνεται «Ειδοποίησέ με», η αναζήτηση κρύβεται και το «Κλείσε επίσκεψη» γίνεται
+// «Επικοινώνησε μαζί μας». Μόλις υπάρξει ελεύθερο διαμέρισμα, όλα γυρίζουν πίσω.
+function setAllRentedMode(on) {
+  document.body.classList.toggle('all-rented', on);
+  const heroCta = document.querySelector('.hero-actions .hero-cta:not(.hero-cta--secondary)');
+  if (heroCta) {
+    if (!heroCta.dataset.origText) {
+      heroCta.dataset.origText = heroCta.textContent;
+      heroCta.dataset.origHref = heroCta.getAttribute('href');
+    }
+    heroCta.textContent = on ? 'Ειδοποίησέ με για διαθέσιμα' : heroCta.dataset.origText;
+    heroCta.setAttribute('href', on ? '#allRentedNotice' : heroCta.dataset.origHref);
+  }
+  const visitCta = document.querySelector('.trust-section > .hero-cta');
+  if (visitCta) {
+    if (!visitCta.dataset.origText) visitCta.dataset.origText = visitCta.textContent;
+    visitCta.textContent = on ? 'Επικοινώνησε μαζί μας' : visitCta.dataset.origText;
+  }
+  const tagline = document.querySelector('.hero-content .hero-tagline');
+  let heroNote = document.getElementById('heroRentedNote');
+  if (on && tagline && !heroNote) {
+    heroNote = document.createElement('p');
+    heroNote.id = 'heroRentedNote';
+    heroNote.className = 'hero-rented-note';
+    heroNote.textContent = 'Αυτή τη στιγμή όλα είναι νοικιασμένα. Άφησε το email σου και σε ειδοποιούμε μόλις ελευθερωθεί ένα.';
+    tagline.after(heroNote);
+  } else if (!on && heroNote) {
+    heroNote.remove();
+  }
 }
 
 function bindCardCta(card) {

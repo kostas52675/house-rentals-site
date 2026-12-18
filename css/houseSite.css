@@ -1817,3 +1817,21 @@ body > .navbar a:hover,
     .hero-eyebrow::before, .hero-eyebrow::after { display: none; }
     .hero-content .search-container { width: auto; max-width: calc(100vw - 56px); box-sizing: border-box; }
 }
+
+/* Όλα νοικιασμένα: μήνυμα μέσα στο hero, χωρίς αναζήτηση (uxslop 18/12). */
+.hero-rented-note {
+    max-width: 34rem;
+    margin: 4px auto 18px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgba(20, 32, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #FFFFFF;
+    font-size: 0.98rem;
+    text-align: center;
+}
+body.all-rented .hero-content form { display: none; }
+.cine .hero-rented-note { animation: cineRise .8s cubic-bezier(.22,1,.36,1) 1.5s both; }
+@media (max-width: 480px) { .hero-rented-note { border-radius: 18px; font-size: .9rem; } }
