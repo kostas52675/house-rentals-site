@@ -7,6 +7,9 @@
 | impeccable | github.com/pbakaus/impeccable (v4.13.16) | Apache 2.0 | critique, audit, polish, animate, layout, typeset, optimize |
 | web-quality-audit, performance, core-web-vitals, accessibility, seo, best-practices | github.com/addyosmani/web-quality-skills | MIT | Lighthouse: ταχύτητα, WCAG, SEO, ασφάλεια |
 | frontend-design | github.com/anthropics/skills | Apache 2.0 | αισθητική κατεύθυνση, όχι «template» εμφάνιση |
+| cro, copywriting, copy-editing, marketing-psychology, schema | github.com/coreyhaines31/marketingskills | MIT | μετατροπή επισκεπτών σε επαφές, κείμενα, εμπιστοσύνη, structured data |
+| web-design-guidelines | github.com/vercel-labs/agent-skills | MIT | έλεγχος κώδικα UI με τους κανόνες Web Interface Guidelines της Vercel |
+| webapp-testing | github.com/anthropics/skills | Apache 2.0 | δοκιμές σελίδας με Playwright (κλικ, φόρμες, screenshots) |
 
 Σημειώσεις:
 - Το impeccable κατεβάζει μόνο του το εργαλείο του (engine) από τα GitHub releases του, με έλεγχο checksum. Δεν μπαίνει στο repo.
