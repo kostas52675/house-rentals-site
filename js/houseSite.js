@@ -321,7 +321,7 @@ function setAllRentedMode(on) {
     heroNote = document.createElement('p');
     heroNote.id = 'heroRentedNote';
     heroNote.className = 'hero-rented-note';
-    heroNote.textContent = 'Αυτή τη στιγμή όλα είναι νοικιασμένα. Άφησε το email σου και σε ειδοποιούμε μόλις ελευθερωθεί οποιοδήποτε.';
+    heroNote.textContent = 'Όλα είναι νοικιασμένα τώρα. Μάθε πρώτος όταν ελευθερωθεί ένα.';
     tagline.after(heroNote);
   } else if (!on && heroNote) {
     heroNote.remove();
