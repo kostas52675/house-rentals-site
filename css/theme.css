@@ -37,15 +37,15 @@
    του παλιού σκούρου στυλ: σβήσε τη γραμμή theme.css από τις σελίδες.
    ============================================================ */
 :root {
-    --bg: #FBFAF7;          /* χαρτί, ελάχιστα ζεστό */
+    --bg: #FAFAF8;          /* σχεδόν λευκό */
     --surface: #FFFFFF;
-    --stone: #F2EEE7;       /* ζεστή πέτρα για ενότητες */
+    --stone: #F1F1EE;       /* ουδέτερο ανοιχτό γκρι για ενότητες */
     --ink: #1B2430;         /* κείμενο / τίτλοι */
     --muted: #5B6672;       /* δευτερεύον κείμενο (7:1 στο λευκό) */
-    --line: #E6E1D8;
-    --accent: #B4472A;      /* τερακότα: κουμπιά (5,6:1 με λευκό) */
-    --accent-dark: #93381F;
-    --accent-soft: #F7E7E1;
+    --line: #E3E3DF;
+    --accent: #1F3A5F;      /* κλασικό σκούρο μπλε: κουμπιά (11:1 με λευκό) */
+    --accent-dark: #142841;
+    --accent-soft: #E9EEF4;
     --sea: #1F4E6B;         /* βαθύ μπλε Αιγαίου, για λεπτομέρειες */
     --radius: 16px;
     --radius-sm: 10px;
@@ -73,7 +73,7 @@ h1, h2, h3, h4 { color: var(--ink); font-family: var(--font); letter-spacing: -0
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(251, 250, 247, .96);
+    background: rgba(250, 250, 248, .96);
     border-bottom: 1px solid var(--line);
 }
 .site-header__inner {
@@ -249,8 +249,8 @@ h1, h2, h3, h4 { color: var(--ink); font-family: var(--font); letter-spacing: -0
 }
 .hero-cta--secondary:hover,
 .unit-cta--secondary:hover { background: var(--stone); color: var(--ink); }
-.unit-cta--whatsapp, .contact-app--whatsapp { background: #128C4A; color: #fff; }
-.unit-cta--whatsapp:hover { background: #0E7340; }
+.unit-cta--whatsapp, .contact-app--whatsapp { background: var(--accent); color: #fff; }
+.unit-cta--whatsapp:hover { background: var(--accent-dark); }
 
 /* Αναζήτηση: λευκή «κάψουλα» όπως στις μεγάλες πλατφόρμες. */
 .hero .search-container,
@@ -306,7 +306,7 @@ body.all-rented .hero .hero-rented-note {
 .hero .hero-waitlist input[type="email"] {
     background: var(--surface);
     color: var(--ink);
-    border: 1px solid #CFC8BC;
+    border: 1px solid #C9CCD1;
 }
 .hero .hero-waitlist input[type="email"]::placeholder { color: var(--muted); }
 .hero .hero-waitlist input[type="email"]:focus-visible { outline: 3px solid var(--sea); }
@@ -389,7 +389,7 @@ main { max-width: none; }
 .all-rented-notice a { color: var(--accent-dark); }
 .all-rented-notice__actions { justify-content: flex-start; }
 .all-rented-notice__actions .hero-cta { color: #fff; }
-.all-rented-notice__actions .hero-cta--secondary { color: #fff; background: #128C4A; border: 0; }
+.all-rented-notice__actions .hero-cta--secondary { color: #fff; background: var(--accent); border: 0; }
 
 /* ---------- Κάρτες περιοχών ---------- */
 .property-grid {
@@ -422,7 +422,7 @@ main { max-width: none; }
     padding: 5px 11px;
     box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
 }
-.property-status-badge--available { background: #128C4A; color: #fff; }
+.property-status-badge--available { background: var(--accent); color: #fff; }
 .carousel-arrow { background: rgba(255, 255, 255, .95); color: var(--ink); }
 .carousel-dot { background: rgba(255, 255, 255, .6); }
 .carousel-dot.active { background: #fff; }
@@ -470,7 +470,7 @@ main { max-width: none; }
 .footer-section a:hover, .contact-link:hover, .emailLink:hover { color: #fff; }
 .footer-bottom { color: #B9C1C9; border-top-color: rgba(255, 255, 255, .12); }
 .icons a { color: #fff; }
-.contact-app--viber { background: #6F4FCE; color: #fff; }
+.contact-app--viber { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.5); }
 
 /* ---------- Σελίδες περιοχών ---------- */
 .location-hero {
@@ -587,7 +587,7 @@ main { max-width: none; }
 .admin-login-box input {
     background: var(--surface);
     color: var(--ink);
-    border: 1px solid #CFC8BC;
+    border: 1px solid #C9CCD1;
     border-radius: var(--radius-sm);
     font-family: var(--font);
 }
@@ -599,7 +599,7 @@ main { max-width: none; }
 .waitlist-modal h3 { color: var(--ink); }
 .waitlist-modal-subtitle { color: var(--muted); }
 .waitlist-modal-close { color: var(--ink); }
-.waitlist-form-message--success { color: #0E7340; }
+.waitlist-form-message--success { color: #1F3A5F; }
 .waitlist-form-message--error { color: #B3261E; }
 
 /* Admin */
@@ -609,8 +609,8 @@ main { max-width: none; }
 #titleBox #title { color: var(--ink); text-shadow: none; }
 
 /* Πλωτό κουμπί WhatsApp */
-.contact-fab { background: #128C4A; color: #fff; box-shadow: var(--shadow-lg); }
-.contact-fab:hover { background: #0E7340; }
+.contact-fab { background: var(--accent); color: #fff; box-shadow: var(--shadow-lg); }
+.contact-fab:hover { background: var(--accent-dark); }
 
 /* Skip link */
 .skip-link { background: var(--ink); color: #fff; }
@@ -655,8 +655,17 @@ h1, h2, h3, h4,
 /* Πράσινο WhatsApp λίγο πιο σκούρο: αντίθεση 5:1 με το λευκό κείμενο. */
 .unit-cta--whatsapp, .contact-app--whatsapp, .contact-fab,
 .all-rented-notice__actions .hero-cta--secondary,
-.property-status-badge--available { background: #0F7A40; }
+.property-status-badge--available { background: var(--accent); }
 .step-body h2 { font-size: 1.1rem; margin: 0 0 6px; }
 .footer-section h2 { color: #fff; font-size: 1.1rem; font-weight: 700; margin: 0 0 16px; }
 .sitefooter > h2 { text-align: center; color: #fff; margin: 8px 0 12px; font-size: 1rem; font-weight: 600; }
 .footercontent { max-width: 1100px; margin: 0 auto; }
+
+/* 19/12 βράδυ: πιο κλασικό (ζήτηση ιδιοκτήτη): ένα σκούρο μπλε για όλα τα κουμπιά, χωρίς πράσινο/κόκκινο. */
+.all-rented-notice__actions .hero-cta--secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.all-rented-notice__actions .hero-cta--secondary:hover { background: var(--stone); color: var(--ink); }
+.hero-badge strong { color: var(--ink); }
+.unit-cta--waitlist { background: var(--accent); }
+.unit-cta--waitlist:hover { background: var(--accent-dark); }
+.sitefooter .footer-section a.contact-app--whatsapp { background: transparent; border: 1px solid rgba(255,255,255,.5); }
+.contact-info-block a.contact-app--viber { background: var(--accent); border: 0; }
