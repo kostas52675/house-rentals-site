@@ -1949,15 +1949,27 @@ body::after { display: none; }
 /* uxslop 19/12 (74): όταν όλα είναι νοικιασμένα, μία μόνο δουλειά στην πρώτη οθόνη:
    μεγάλο μήνυμα + φόρμα email. Χωρίς παράγραφο και χωρίς κουμπί WhatsApp εδώ
    (το WhatsApp μένει στο πλωτό κουμπί και στην επόμενη ενότητα). */
-body.all-rented .hero-content .hero-tagline,
 body.all-rented .hero-content .hero-actions { display: none; }
 body.all-rented .hero-rented-note {
     font-family: Georgia, serif;
     font-weight: 400;
-    font-size: clamp(1.45rem, 2.6vw, 2.1rem);
-    line-height: 1.25;
-    max-width: 30ch;
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    line-height: 1.3;
+    max-width: 36ch;
     margin: 6px auto 22px;
 }
 body.all-rented .hero-waitlist input[type="email"],
 body.all-rented .hero-waitlist button { padding-top: 16px; padding-bottom: 16px; font-size: 1.05rem; }
+
+/* Skills cro/copywriting (19/12 βράδυ) */
+.hero-waitlist__fine { flex-basis: 100%; margin: 2px 0 0; font-size: .9rem; color: #E3EAEF; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+.hero-waitlist__fine a { color: #fff; font-weight: 600; }
+.property-cta--notify { background-color: #fff; color: #17232D; font-weight: 600; }
+.property-cta--notify:hover { background-color: #E3EAEF; }
+.property-more { display: block; margin-top: 10px; color: #C9D3DA; font-size: .92em; text-underline-offset: 3px; }
+.property-more:hover { color: #fff; }
+.hero-content #title { font-size: clamp(2.3rem, 5vw, 4.4rem); }
+.hero-waitlist__fine { text-align: center; }
+body.all-rented .hero-rented-note { font-size: clamp(1.1rem, 1.7vw, 1.35rem); max-width: 44ch; }
+.hero-waitlist__fine a { white-space: nowrap; }
+@media (max-width: 480px) { .eyebrow-long { display: none; } }
