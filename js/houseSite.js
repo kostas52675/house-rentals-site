@@ -653,7 +653,7 @@ if (heroVideo) {
     heroVideo.style.display = 'none';
     heroVideo.closest('.hero-image')?.classList.add('mobile-fallback');
   } else {
-    // Η πηγή μπαίνει μόνο εδώ, ώστε τα κινητά να μην κατεβάζουν τα 15 MB.
+    // Η πηγή μπαίνει μόνο εδώ, ώστε τα κινητά να μην κατεβάζουν το video.
     const heroSource = heroVideo.querySelector('source[data-src]');
     if (heroSource) {
       heroSource.src = heroSource.dataset.src;
@@ -967,17 +967,3 @@ if (pageLocation) renderLocationPage(pageLocation);
   window.addEventListener('beforeprint', () => document.querySelectorAll('.rv').forEach((el) => el.classList.add('is-in')));
 })();
 
-
-// Το video της αρχικής σταματά όταν δεν φαίνεται (scroll πιο κάτω ή άλλη καρτέλα),
-// για να μη βαραίνει τον υπολογιστή (19/12/2026).
-(function pauseHeroVideoOffscreen() {
-  const v = document.querySelector('.hero-video');
-  if (!v || !('IntersectionObserver' in window)) return;
-  let visible = true;
-  const sync = () => {
-    if (!v.currentSrc && !v.querySelector('source[src]')) return; // κινητό: δεν φορτώθηκε video
-    if (visible && !document.hidden) { v.play().catch(() => {}); } else { v.pause(); }
-  };
-  new IntersectionObserver((en) => { visible = en[0].isIntersecting; sync(); }, { threshold: 0.05 }).observe(v);
-  document.addEventListener('visibilitychange', sync);
-})();
