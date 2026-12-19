@@ -922,7 +922,7 @@ if (pageLocation) renderLocationPage(pageLocation);
     if (!el) return;
     const done = () => el.classList.add('cine-done');
     el.addEventListener('animationend', (e) => { if (e.target === el) done(); });
-    setTimeout(done, 1800); // και αν δεν έρθει το animationend
+    setTimeout(done, 1200); // και αν δεν έρθει το animationend
   }
   finishOpen(document.querySelector('.hero-image'));
 
@@ -935,11 +935,9 @@ if (pageLocation) renderLocationPage(pageLocation);
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
+  // Λίγα στοιχεία μόνο (19/12): πολλές ταυτόχρονες κινήσεις στο scroll βάραιναν τη σελίδα.
   const SELECTOR = [
-    '.locations-header', '.all-rented-notice', '.property-card',
-    '.trust-section > h2', '.trust-item', '.trust-section > .hero-cta',
-    '.unit-card', '.page-content > h2', '.page-content > h3', '.page-content > p',
-    '.value-item', '.building-strip li', '.step', '.page-cta-row', '.footer-section'
+    '.locations-header', '.property-card', '.trust-section > h2', '.unit-card', '.page-content > h2'
   ].join(',');
 
   function prepare(scope) {
@@ -967,4 +965,19 @@ if (pageLocation) renderLocationPage(pageLocation);
 
   // Στην εκτύπωση εμφανίζονται όλα.
   window.addEventListener('beforeprint', () => document.querySelectorAll('.rv').forEach((el) => el.classList.add('is-in')));
+})();
+
+
+// Το video της αρχικής σταματά όταν δεν φαίνεται (scroll πιο κάτω ή άλλη καρτέλα),
+// για να μη βαραίνει τον υπολογιστή (19/12/2026).
+(function pauseHeroVideoOffscreen() {
+  const v = document.querySelector('.hero-video');
+  if (!v || !('IntersectionObserver' in window)) return;
+  let visible = true;
+  const sync = () => {
+    if (!v.currentSrc && !v.querySelector('source[src]')) return; // κινητό: δεν φορτώθηκε video
+    if (visible && !document.hidden) { v.play().catch(() => {}); } else { v.pause(); }
+  };
+  new IntersectionObserver((en) => { visible = en[0].isIntersecting; sync(); }, { threshold: 0.05 }).observe(v);
+  document.addEventListener('visibilitychange', sync);
 })();

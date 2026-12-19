@@ -1835,3 +1835,45 @@ body > .navbar a:hover,
 body.all-rented .hero-content form { display: none; }
 .cine .hero-rented-note { animation: cineRise .8s cubic-bezier(.22,1,.36,1) 1.5s both; }
 @media (max-width: 480px) { .hero-rented-note { border-radius: 18px; font-size: .9rem; } }
+
+/* ============================================================
+   ΕΛΑΦΡΥΤΕΡΟ (19/12/2026): η σελίδα «κολλούσε» σε μέτριους υπολογιστές.
+   Χωρίς κόκκο φιλμ, χωρίς θόλωμα (backdrop-filter) πάνω από το video που
+   παίζει, χωρίς blur στα κείμενα, και εισαγωγή ~1 δευτ. αντί για 2.
+   ============================================================ */
+body::after { display: none; }
+.hero-content > .navbar:first-child,
+.hero-content .search-container,
+.hero-rented-note {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+.hero-content > .navbar:first-child { background: rgba(14, 22, 29, 0.62); }
+.hero-content .search-container { background: rgba(20, 32, 42, 0.8); }
+.hero-rented-note { background: rgba(14, 22, 29, 0.78); }
+
+@keyframes cineRiseLite {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: none; }
+}
+.cine .hero-image   { animation-duration: .9s; }
+.cine .location-hero { animation-duration: .8s; }
+.cine .hero-content > .navbar:first-child { animation-duration: .5s; animation-delay: .45s; }
+.cine .hero-eyebrow,
+.cine .cine-word,
+.cine .hero-tagline,
+.cine .hero-rented-note,
+.cine .hero-actions,
+.cine .search-container,
+.cine .location-hero-info .location-address,
+.cine .location-hero-info .location-summary { animation-name: cineRiseLite; animation-duration: .55s; }
+.cine .hero-eyebrow       { animation-delay: .5s; }
+.cine .cine-word          { animation-delay: calc(.55s + var(--i) * 0.08s); }
+.cine .hero-tagline       { animation-delay: .7s; }
+.cine .hero-rented-note   { animation-delay: .78s; }
+.cine .hero-actions       { animation-delay: .85s; }
+.cine .search-container   { animation-delay: .9s; }
+.cine .location-hero-info .cine-word { animation-delay: calc(.4s + var(--i) * 0.08s); }
+.cine .location-hero-info .location-address,
+.cine .location-hero-info .location-summary { animation-delay: .55s; }
+.cine .rv { transition-duration: .55s; }
