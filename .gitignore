@@ -9,3 +9,7 @@ node_modules/
 # OS / editor
 .DS_Store
 Thumbs.db
+
+# Impeccable engine (κατεβαίνει αυτόματα, δεν ανεβαίνει στο repo)
+.claude/skills/impeccable/scripts/bin/
+.claude/settings.local.json
