@@ -902,7 +902,7 @@ if (pageLocation) renderLocationPage(pageLocation);
 
   // Ο τίτλος χωρίζεται σε λέξεις (το κείμενο μένει ίδιο για αναγνώστες οθόνης).
   function splitWords(el) {
-    if (!el || el.dataset.cineSplit) return;
+    if (!el || el.querySelector('.cine-word')) return;
     el.dataset.cineSplit = '1';
     const words = el.textContent.trim().split(/\s+/);
     el.textContent = '';
@@ -926,44 +926,24 @@ if (pageLocation) renderLocationPage(pageLocation);
   }
   finishOpen(document.querySelector('.hero-image'));
 
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (en.isIntersecting) {
-        en.target.classList.add('is-in');
-        io.unobserve(en.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-  // Λίγα στοιχεία μόνο (19/12): πολλές ταυτόχρονες κινήσεις στο scroll βάραιναν τη σελίδα.
-  const SELECTOR = [
-    '.locations-header', '.property-card', '.trust-section > h2', '.unit-card', '.page-content > h2'
-  ].join(',');
-
-  function prepare(scope) {
-    scope.querySelectorAll(SELECTOR).forEach((el) => {
-      if (el.classList.contains('rv')) return;
-      const sibs = Array.from(el.parentNode.children).filter((c) => c.matches(SELECTOR));
-      el.style.setProperty('--d', (Math.min(sibs.indexOf(el), 3) * 0.09) + 's');
-      el.classList.add('rv');
-      io.observe(el);
-    });
-    // Σελίδα περιοχής: ο τίτλος της περιοχής λέξη λέξη και άνοιγμα της φωτογραφίας.
-    const locH = scope.querySelector && scope.querySelector('.location-hero-info h2');
-    if (locH && !locH.dataset.cineSplit) {
-      splitWords(locH);
-      const hero = locH.closest('.location-hero');
-      if (hero) finishOpen(hero);
-    }
+  // Ένα μόνο σινεματικό σημείο: το άνοιγμα του hero. Χωρίς εφέ στο scroll
+  // (19/12, οδηγίες skills impeccable/animate + performance): βάραιναν τη σελίδα.
+  // Σελίδα περιοχής: ο τίτλος γράφεται από το JS μετά τη διαθεσιμότητα, οπότε
+  // περιμένουμε μόνο εκείνο το κομμάτι και μετά σταματάμε να παρακολουθούμε.
+  const locHero = document.getElementById('locationHero');
+  if (locHero) {
+    const trySplit = () => {
+      const h = locHero.querySelector('.location-hero-info h2');
+      if (!h || h.querySelector('.cine-word') || !h.textContent.trim()) return false;
+      splitWords(h);
+      finishOpen(locHero);
+      return true;
+    };
+    trySplit();
+    // Ο τίτλος ξαναγράφεται όταν απαντήσει ο server: τον χωρίζουμε ξανά, για 5 δευτ. μόνο.
+    const mo = new MutationObserver(trySplit);
+    mo.observe(locHero, { childList: true, subtree: true });
+    setTimeout(() => mo.disconnect(), 5000);
   }
-  prepare(document);
-
-  // Οι κάρτες ξαναζωγραφίζονται όταν έρθει η διαθεσιμότητα από τον server.
-  new MutationObserver((muts) => {
-    muts.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) prepare(n.parentNode || document); }));
-  }).observe(document.body, { childList: true, subtree: true });
-
-  // Στην εκτύπωση εμφανίζονται όλα.
-  window.addEventListener('beforeprint', () => document.querySelectorAll('.rv').forEach((el) => el.classList.add('is-in')));
 })();
 
