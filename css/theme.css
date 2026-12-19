@@ -669,3 +669,14 @@ h1, h2, h3, h4,
 .unit-cta--waitlist:hover { background: var(--accent-dark); }
 .sitefooter .footer-section a.contact-app--whatsapp { background: transparent; border: 1px solid rgba(255,255,255,.5); }
 .contact-info-block a.contact-app--viber { background: var(--accent); border: 0; }
+
+/* 19/12 βράδυ: παλέτα «Μαύρο και σαμπάνια» (πρότυπο: πολυτελείς σελίδες ακινήτων). Οι εναλλακτικές είναι στο git history. */
+:root{--bg:#F8F5EF;--surface:#FFFFFF;--stone:#EFE9DE;--ink:#1C1C1C;--muted:#5C5852;--line:#E4DDD0;--accent:#1C1C1C;--accent-dark:#000000;--accent-soft:#EFE6D3;--sea:#8A6D3B;--gold:#B8975A}
+.site-header{background:rgba(248,245,239,.96)}
+.brand-mark{fill:var(--gold)}
+.hero .hero-eyebrow{background:transparent;color:#7A5E2E;padding:0;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
+.hero-badge strong{color:#8A6D3B}
+.trust-steps .trust-item::before{background:var(--gold);color:#1C1C1C}
+.site-header .navbar a[aria-current="page"]{text-decoration-color:var(--gold)}
+.all-rented-notice{background:#F1EBDF}
+.sitefooter{background:#1C1C1C}
