@@ -213,7 +213,7 @@ function drawPropertyGrid(overrides) {
       .join('');
     const availableCount = units.filter((u) => !u.rented).length;
     const statusBadge = availableCount === 0
-      ? '<div class="property-status-badge">Νοικιασμένα · λίστα αναμονής ανοιχτή</div>'
+      ? '<div class="property-status-badge">Ενοικιασμένα</div>'
       : (availableCount < loc.units.length
         ? `<div class="property-status-badge property-status-badge--available">${availableCount} διαθέσιμα</div>`
         : '');
@@ -229,10 +229,7 @@ function drawPropertyGrid(overrides) {
         <div class="property-info">
           <h3>${loc.name}</h3>
           <p class="property-specs">${locationSummaryText(loc)}</p>
-          ${availableCount === 0
-            ? `<button type="button" class="property-cta property-cta--notify" data-waitlist-unit="area:${key}" data-location-name="${loc.name}" data-unit-label="Όλα τα διαμερίσματα">Ειδοποίησέ με για ${loc.name}</button>
-          <a class="property-more" href="${loc.page}">Δες τα διαμερίσματα και τις τιμές</a>`
-            : `<button type="button" class="property-cta" data-href="${loc.page}">Δες τα διαμερίσματα</button>`}
+          <button type="button" class="property-cta" data-href="${loc.page}">${availableCount === 0 ? 'Ειδοποίησέ με για αυτή την περιοχή' : 'Δες τα διαμερίσματα'}</button>
         </div>
       </article>`;
   }).join('');
@@ -324,7 +321,7 @@ function setAllRentedMode(on) {
     heroNote = document.createElement('p');
     heroNote.id = 'heroRentedNote';
     heroNote.className = 'hero-rented-note';
-    heroNote.textContent = 'Αυτή τη στιγμή είναι όλα νοικιασμένα. Γράψου και μάθε πρώτος όταν ελευθερωθεί ένα.';
+    heroNote.textContent = 'Όλα είναι νοικιασμένα τώρα. Μάθε πρώτος όταν ελευθερωθεί ένα.';
     tagline.after(heroNote);
   } else if (!on && heroNote) {
     heroNote.remove();
@@ -351,8 +348,7 @@ function buildHeroWaitlistForm() {
     <input id="heroWaitlistEmail" type="email" name="email" required autocomplete="email" placeholder="Το email σου">
     <p class="waitlist-hidden-field" aria-hidden="true"><label>Μην το συμπληρώσεις <input type="text" name="botField" tabindex="-1" autocomplete="off"></label></p>
     <button type="submit">Ειδοποίησέ με</button>
-    <p class="hero-waitlist__msg" role="status" aria-live="polite"></p>
-    <p class="hero-waitlist__fine">Ένα email μόνο όταν ελευθερωθεί, διαγραφή με ένα κλικ. Ή τηλεφώνησε: <a href="tel:+306944252287">694 425 2287</a></p>`;
+    <p class="hero-waitlist__msg" role="status" aria-live="polite"></p>`;
   const msg = form.querySelector('.hero-waitlist__msg');
   const btn = form.querySelector('button');
   form.addEventListener('submit', async (e) => {
@@ -385,7 +381,6 @@ function bindCardCta(card) {
   const cta = card.querySelector('.property-cta');
   if (cta) {
     cta.addEventListener('click', () => {
-      if (!cta.dataset.href) return; // κουμπί «Ειδοποίησέ με»: το ανοίγει το παράθυρο λίστας
       window.location.href = cta.dataset.href;
     });
   }

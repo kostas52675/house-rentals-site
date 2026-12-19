@@ -37,14 +37,10 @@ exports.handler = async (event) => {
   // διαμέρισμα». Χωρίς αλλαγή σχήματος στη βάση: γράφεται μία εγγραφή ανά
   // διαμέρισμα στον ίδιο πίνακα waitlist, οπότε όταν ο admin ελευθερώσει
   // οποιοδήποτε, το υπάρχον email διαθεσιμότητας φεύγει κανονικά.
-  // "area:<key>" (19/12 βράδυ): το ίδιο, μόνο για τα διαμερίσματα μιας περιοχής.
-  const areaKey = unitId.startsWith('area:') ? unitId.slice(5).replace(/[^a-z]/g, '') : null;
-  if ((unitId === 'all' || areaKey) && isValidEmail(email)) {
+  if (unitId === 'all' && isValidEmail(email)) {
     try {
       const supabase = getSupabase();
-      let unitsQuery = supabase.from('units').select('id, location_name');
-      if (areaKey) unitsQuery = unitsQuery.eq('location_key', areaKey);
-      const { data: units, error: unitsError } = await unitsQuery;
+      const { data: units, error: unitsError } = await supabase.from('units').select('id');
       if (unitsError) throw unitsError;
       if (!units || units.length === 0) throw new Error('no units');
 
@@ -60,7 +56,7 @@ exports.handler = async (event) => {
       await sendConfirmationEmail({
         to: email,
         waitlistId: rows[0].id,
-        locationName: areaKey ? `όλα τα διαμερίσματα στην περιοχή ${units[0].location_name}` : 'όλες τις περιοχές (Ηλιούπολη, Αργυρούπολη, Κόρμπι, Βύρωνας)',
+        locationName: 'όλες τις περιοχές (Ηλιούπολη, Αργυρούπολη, Κόρμπι, Βύρωνας)',
         unitLabel: null,
         general: true,
       });
