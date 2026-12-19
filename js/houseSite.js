@@ -160,11 +160,21 @@ function locationSummaryText(loc) {
 // locations, ώστε να μη χρειάζεται να ξαναγράφεται το HTML
 // κάθε φορά που αλλάζουν τα διαμερίσματα.
 // ============================================================
+// Οι κάρτες εμφανίζονται ΑΜΕΣΩΣ από τα στατικά δεδομένα και ενημερώνονται
+// μόνο αν η απάντηση του server αλλάξει κάτι (19/12: πριν περίμεναν τον server
+// και ο επισκέπτης έβλεπε κενό κάτω από το «Βρες το επόμενο σπίτι σου»).
 async function renderPropertyGrid() {
+  if (!document.getElementById('propertyGrid')) return;
+  const signature = (ov) => Object.entries(locations)
+    .map(([key, loc]) => unitsWithStatusOverrides(loc, key, ov).map((u) => (u.rented ? 1 : 0)).join('')).join('|');
+  drawPropertyGrid({});
+  const overrides = await getUnitStatusOverrides();
+  if (signature(overrides) !== signature({})) drawPropertyGrid(overrides);
+}
+
+function drawPropertyGrid(overrides) {
   const grid = document.getElementById('propertyGrid');
   if (!grid) return;
-
-  const overrides = await getUnitStatusOverrides();
 
   // Όταν δεν υπάρχει κανένα ελεύθερο διαμέρισμα, λέμε στον επισκέπτη τι να κάνει.
   const totalAvailable = Object.entries(locations)
