@@ -1889,3 +1889,14 @@ body::after { display: none; }
 
 /* Εικονίδια αναζήτησης/φίλτρων ως SVG (19/12): χωρίς τη γραμματοσειρά Material Symbols που καθυστερούσε το άνοιγμα. */
 .ui-icon { width: 22px; height: 22px; fill: currentColor; color: #fff; display: block; }
+
+/* uxslop 19/12: το «όλα νοικιασμένα» ως απλή παράγραφος, όχι δεύτερο κουτί. */
+.hero-rented-note {
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 2px auto 20px;
+    border-radius: 0;
+    font-weight: 600;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
+}

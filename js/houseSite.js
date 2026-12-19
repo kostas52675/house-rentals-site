@@ -191,7 +191,7 @@ function drawPropertyGrid(overrides) {
         .map((loc) => `<a href="${loc.page}">${loc.name}</a>`)
         .join(' · ');
       notice.innerHTML = `
-        <p class="all-rented-notice__title">Όλα τα διαμερίσματα είναι νοικιασμένα αυτή τη στιγμή</p>
+        <p class="all-rented-notice__title">Θες να μάθεις πρώτος όταν ελευθερωθεί ένα;</p>
         <p>Άφησε το email σου σε μια περιοχή και σου στέλνουμε μήνυμα μόλις ελευθερωθεί ένα διαμέρισμα: ${areaLinks}</p>
         <p>Ή ρώτα μας απευθείας πότε ελευθερώνεται το επόμενο:</p>
         <p class="all-rented-notice__actions">
@@ -229,7 +229,7 @@ function drawPropertyGrid(overrides) {
         <div class="property-info">
           <h3>${loc.name}</h3>
           <p class="property-specs">${locationSummaryText(loc)}</p>
-          <button type="button" class="property-cta" data-href="${loc.page}">Δες τα διαμερίσματα</button>
+          <button type="button" class="property-cta" data-href="${loc.page}">${availableCount === 0 ? 'Ειδοποίησέ με για αυτή την περιοχή' : 'Δες τα διαμερίσματα'}</button>
         </div>
       </article>`;
   }).join('');
