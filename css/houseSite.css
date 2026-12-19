@@ -636,7 +636,7 @@ button:hover{
     padding: 40px;
     color: white;
 }
-.location-hero-info h2 {
+.location-hero-info #locationName {
     margin: 0 0 8px;
     font-family: 'Georgia', serif;
     font-size: clamp(2rem, 4vw, 3rem);
@@ -1961,3 +1961,65 @@ body.all-rented .hero-rented-note {
 }
 body.all-rented .hero-waitlist input[type="email"],
 body.all-rented .hero-waitlist button { padding-top: 16px; padding-bottom: 16px; font-size: 1.05rem; }
+
+/* 19/12 βράδυ (skills copywriting/cro/impeccable): πρώτα τα στοιχεία, μετά το αίτημα. */
+.hero-rented-note__facts {
+    display: block;
+    font-family: 'Lexend', sans-serif;
+    font-size: 1.02rem;
+    letter-spacing: 0.01em;
+    color: #FFFFFF;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75);
+    margin-bottom: 10px;
+}
+.hero-waitlist__hint {
+    flex-basis: 100%;
+    margin: 2px 0 0;
+    font-size: 0.9rem;
+    color: #EEF2F5;
+    text-align: center;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* Κάρτα περιοχής: κουμπί «Ειδοποίησέ με» + σύνδεσμος προς τα διαμερίσματα. */
+.property-info .property-cta { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; font-weight: 600; }
+.property-link {
+    display: block;
+    margin-top: 10px;
+    color: #C9D8E3;
+    font-size: 0.95em;
+    text-underline-offset: 3px;
+}
+.property-link:hover { color: #fff; }
+
+/* «Πώς νοικιάζεις από εμάς»: τρία αριθμημένα βήματα. */
+.trust-facts { margin: -14px 0 24px; color: #AEBBC4; }
+.trust-steps { counter-reset: step; text-align: left; }
+.trust-steps .trust-item { counter-increment: step; position: relative; padding-top: 56px; }
+.trust-steps .trust-item::before {
+    content: counter(step);
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #3D5A73;
+    color: #fff;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    font-size: 0.95rem;
+}
+
+/* Σελίδα περιοχής: όνομα περιοχής = h1, τίτλος σελίδας = σύνδεσμος στην αρχική. */
+p#title { margin: 0.67em 0; }
+#title a { color: inherit; text-decoration: none; }
+#title a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.location-hero-cta { margin-top: 18px; max-width: 46ch; }
+.location-hero-cta p { margin: 0 0 12px; color: #E7ECEF; }
+.location-hero-cta .hero-cta { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+/* Χωρίς φωτογραφία ανά διαμέρισμα, η κάρτα δεν επαναλαμβάνει την πρόσοψη. */
+.unit-card .unit-body:first-child, .unit-card .unit-best-badge + .unit-body { padding-top: 22px; }
+.unit-card .unit-best-badge + .unit-body { padding-top: 44px; }
+@media (max-width: 480px) { .hero-rented-note__facts { font-size: 0.92rem; } }
