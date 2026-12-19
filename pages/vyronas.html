@@ -20,25 +20,26 @@
     <meta name="twitter:card" content="summary_large_image">
     <script src="https://kit.fontawesome.com/932a3871a1.js" crossorigin="anonymous" defer></script>
     <link rel="stylesheet" href="/css/houseSite.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lexend&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Lexend&display=swap" rel="stylesheet"></noscript>
-</head>
+    <link rel="stylesheet" href="/css/theme.css?v=20261219-light">
+    <link rel="preload" href="/assets/fonts/commissioner-greek.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin>
+    </head>
 <body data-location="vyronas">
     <a class="skip-link" href="#main">Μετάβαση στο περιεχόμενο</a>
-    <nav class="navbar">
-        <ul>
-            <li><a href="/index.html">Αρχική</a></li>
-            <li><a href="/pages/aboutHouse.html">Ποιοι είμαστε</a></li>
-            <li><a href="/pages/servicesHouse.html">Υπηρεσίες</a></li>
-            <li><a href="/pages/contactHouse.html">Επικοινωνία</a></li>
-        </ul>
-    </nav>
-    <div id="titleBox">
-        <p id="title"><a href="/index.html">Ενοικιάσεις Διαμερισμάτων</a></p>
-    </div>
-    <br>
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="brand" href="/index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9"/><path d="M16 7 28 17.5h-4V26H8v-8.5H4z" fill="#fff"/></svg><span>Ενοικιάσεις Διαμερισμάτων</span></a>
+        <nav class="navbar">
+                <ul>
+                    <li><a href="/index.html">Αρχική</a></li>
+                    <li><a href="/pages/aboutHouse.html">Ποιοι είμαστε</a></li>
+                    <li><a href="/pages/servicesHouse.html">Υπηρεσίες</a></li>
+                    <li><a href="/pages/contactHouse.html">Επικοινωνία</a></li>
+                </ul>
+            </nav>
+            <a class="header-call" href="tel:+306944252287" aria-label="Κλήση στο 694 425 2287"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>694 425 2287</span></a>
+        </div>
+    </header>
 
     <main id="main" tabindex="-1">
     <section class="location-hero" id="locationHero">
@@ -52,6 +53,7 @@
     </section>
 
     <noscript><p class="all-rented-notice">Για να δεις τα διαμερίσματα χρειάζεται JavaScript. Μπορείς να μας καλέσεις στο <a href="tel:+306944252287">694 425 2287</a> ή στο <a href="tel:+302109654724">210 965 4724</a>.</p></noscript>
+    <h2 class="sr-only">Τα διαμερίσματα</h2>
     <div class="units-grid" id="unitsGrid"></div>
 
     <div class="location-map">
@@ -62,7 +64,7 @@
     <footer class="sitefooter">
     <div class="footercontent">
         <div class="footer-section">
-            <h3>Επικοινωνία</h3>
+            <h2>Επικοινωνία</h2>
             <p><a class="contact-link" href="tel:+302109654724"><i class="fa-solid fa-phone"></i> 210 965 4724</a></p>
             <p><a class="contact-link" href="tel:+306944252287"><i class="fa-solid fa-mobile-screen"></i> 694 425 2287</a></p>
             <p class="contact-apps">
@@ -73,7 +75,7 @@
         </div>
 
         <div class="footer-section">
-            <h3>Γρήγοροι Σύνδεσμοι</h3>
+            <h2>Γρήγοροι Σύνδεσμοι</h2>
             <ul>
                 <li><a href="/index.html">Αρχική</a></li>
                 <li><a href="/pages/aboutHouse.html">Ποιοι είμαστε</a></li>
@@ -82,7 +84,7 @@
             </ul>
         </div>
     </div>
-    <h3>Ακολουθήστε μας στο Instagram</h3>
+    <h2>Ακολουθήστε μας στο Instagram</h2>
     <div class="icons">
         <a href="https://www.instagram.com/kostas_dimo/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
     </div>

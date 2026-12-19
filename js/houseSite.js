@@ -975,6 +975,9 @@ if (pageLocation) renderLocationPage(pageLocation);
 // δεν τρέχει τίποτα και η σελίδα φαίνεται κανονικά.
 // ============================================================
 (function cinematic() {
+  // 19/12/2026, νέος φωτεινός σχεδιασμός: κλειστό. Οι καλύτερες σελίδες ενοικίασης
+  // δείχνουν αμέσως φωτογραφίες και τιμές, χωρίς εισαγωγικά εφέ. Για επαναφορά: σβήσε το return.
+  return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!('IntersectionObserver' in window)) return;
   const root = document.documentElement;

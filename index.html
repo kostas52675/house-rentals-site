@@ -20,11 +20,10 @@
     <meta name="twitter:card" content="summary_large_image">
     <script src="https://kit.fontawesome.com/932a3871a1.js" crossorigin="anonymous" defer></script>
     <link rel="stylesheet" href="/css/houseSite.css?v=20261219-sk">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="image" href="/assets/images/athens_lycabettus_still-mobile.webp" media="(max-width: 768px)" fetchpriority="high">
-    <link href="https://fonts.googleapis.com/css2?family=Lexend&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Lexend&display=swap" rel="stylesheet"></noscript>
+    <link rel="stylesheet" href="/css/theme.css?v=20261219-light">
+    <link rel="preload" as="image" href="/assets/images/argyroupoliHome.webp" imagesrcset="/assets/images/argyroupoliHome-480.webp 480w, /assets/images/argyroupoliHome.webp 890w" imagesizes="(max-width: 900px) 92vw, 46vw" fetchpriority="high">
+    <link rel="preload" href="/assets/fonts/commissioner-greek.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin>
     <!-- Στοιχεία επιχείρησης για τη Google (μόνο αληθινά στοιχεία από τη σελίδα). -->
     <script type="application/ld+json">
     {
@@ -57,34 +56,29 @@
 </head>
 <body>
     <a class="skip-link" href="#main">Μετάβαση στο περιεχόμενο</a>
-    <div class="hero-image">
-        <!-- Το video (2,3 MB, 720p) φορτώνει μόνο σε υπολογιστή, από το js/houseSite.js. Κινητά βλέπουν τη στατική φωτογραφία. -->
-        <video class="hero-video" muted loop playsinline preload="none" webkit-playsinline="true" aria-hidden="true">
-         <source data-src="/assets/videos/athens-hero-720p.mp4" type="video/mp4">
-        </video>
-
-         <div class="overlay"></div>
-
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="brand" href="/index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9"/><path d="M16 7 28 17.5h-4V26H8v-8.5H4z" fill="#fff"/></svg><span>Ενοικιάσεις Διαμερισμάτων</span></a>
+        <nav class="navbar">
+                        <ul>
+                            <li><a href="/index.html" aria-current="page">Αρχική</a></li>
+                            <li><a href="/pages/aboutHouse.html">Ποιοι είμαστε</a></li>
+                            <li><a href="/pages/servicesHouse.html">Υπηρεσίες</a></li>
+                            <li><a href="/pages/contactHouse.html">Επικοινωνία</a></li>
+                        </ul>
+                    </nav>
+            <a class="header-call" href="tel:+306944252287" aria-label="Κλήση στο 694 425 2287"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>694 425 2287</span></a>
+        </div>
+    </header>
+    <section class="hero" aria-labelledby="title">
         <div class="hero-content">
-
-            <nav class="navbar">
-                <ul>
-                    <li><a href="/index.html" aria-current="page">Αρχική</a></li>
-                    <li><a href="/pages/aboutHouse.html">Ποιοι είμαστε</a></li>
-                    <li><a href="/pages/servicesHouse.html">Υπηρεσίες</a></li>
-                    <li><a href="/pages/contactHouse.html">Επικοινωνία</a></li>
-                </ul>
-            </nav>
             <p class="hero-eyebrow">Αθήνα · απευθείας από τον ιδιοκτήτη</p>
-            <div id="titleBox">
-            <h1 id="title">Ενοικιάσεις Διαμερισμάτων</h1>
-            </div>
-            <p class="hero-tagline">Διαμερίσματα προς ενοικίαση απευθείας από τον ιδιοκτήτη, σε Ηλιούπολη, Αργυρούπολη, Κόρμπι και Βύρωνα. Χωρίς μεσιτικά.</p>
+            <h1 id="title">Διαμερίσματα για ενοικίαση, απευθείας από την οικογένεια που τα έχει</h1>
+            <p class="hero-tagline">Ηλιούπολη, Αργυρούπολη, Κόρμπι και Βύρωνας. Βλέπεις τιμή, τετραγωνικά και όροφο για κάθε διαμέρισμα. Χωρίς μεσιτικά.</p>
             <div class="hero-actions">
                 <a class="hero-cta" href="#propertyGrid">Δες τα διαμερίσματα</a>
                 <a class="hero-cta hero-cta--secondary" href="https://wa.me/306944252287?text=%CE%93%CE%B5%CE%B9%CE%B1%20%CF%83%CE%B1%CF%82!%20%CE%95%CE%BD%CE%B4%CE%B9%CE%B1%CF%86%CE%AD%CF%81%CE%BF%CE%BC%CE%B1%CE%B9%20%CE%B3%CE%B9%CE%B1%20%CE%AD%CE%BD%CE%B1%20%CE%B4%CE%B9%CE%B1%CE%BC%CE%AD%CF%81%CE%B9%CF%83%CE%BC%CE%B1." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Ρώτα στο WhatsApp</a>
             </div>
-            <br>
             <form action="">
                 <div class="search-container">
                     <input class="search-input" id="searchbar" type="search" placeholder="Αναζήτηση περιοχής..." aria-label="Αναζήτηση περιοχής" name="search" autocomplete="off">
@@ -102,11 +96,18 @@
                     </div>
                 </div> 
             </form>
-            <br>
-
-                   
         </div>
-    </div>
+        <div class="hero-media">
+            <figure class="hero-photo hero-photo--main">
+                <img src="/assets/images/argyroupoliHome.webp" srcset="/assets/images/argyroupoliHome-480.webp 480w, /assets/images/argyroupoliHome.webp 890w" sizes="(max-width: 900px) 92vw, 46vw" alt="Η πολυκατοικία μας στην Αργυρούπολη" width="890" height="896" fetchpriority="high">
+                <figcaption>Αργυρούπολη</figcaption>
+            </figure>
+            <figure class="hero-photo"><img src="/assets/images/vyronasHome-480.webp" alt="Η πολυκατοικία μας στον Βύρωνα" width="480" height="556" loading="lazy"><figcaption>Βύρωνας</figcaption></figure>
+            <figure class="hero-photo"><img src="/assets/images/kormpiHome-480.webp" alt="Το κτίριό μας στο Κόρμπι" width="480" height="301" loading="lazy"><figcaption>Κόρμπι</figcaption></figure>
+            <figure class="hero-photo"><img src="/assets/images/front-photo1-480.webp" alt="Η πολυκατοικία μας στην Ηλιούπολη" width="480" height="352" loading="lazy"><figcaption>Ηλιούπολη</figcaption></figure>
+            <p class="hero-badge"><strong>0€</strong> μεσιτικά · 11 διαμερίσματα · 4 περιοχές</p>
+        </div>
+    </section>
     <main id="main" tabindex="-1">
         <section class="locations-header">
             <h2>Βρες το επόμενο σπίτι σου</h2>
@@ -137,13 +138,11 @@
             <a class="hero-cta" href="/pages/contactHouse.html">Κλείσε επίσκεψη</a>
         </section>
     </main>
-    <br>
-    <br>
 
     <footer class="sitefooter">
     <div class="footercontent">
         <div class="footer-section">
-            <h3>Επικοινωνία</h3>
+            <h2>Επικοινωνία</h2>
             <p><a class="contact-link" href="tel:+302109654724"><i class="fa-solid fa-phone"></i> 210 965 4724</a></p>
             <p><a class="contact-link" href="tel:+306944252287"><i class="fa-solid fa-mobile-screen"></i> 694 425 2287</a></p>
             <p class="contact-apps">
@@ -154,7 +153,7 @@
         </div>
 
         <div class="footer-section">
-            <h3>Γρήγοροι Σύνδεσμοι</h3>
+            <h2>Γρήγοροι Σύνδεσμοι</h2>
             <ul>
                 <li><a href="/index.html">Αρχική</a></li>
                 <li><a href="/pages/aboutHouse.html">Ποιοι είμαστε</a></li>
@@ -163,7 +162,7 @@
             </ul>
         </div>
     </div>
-    <h3>Ακολουθήστε μας στο Instagram</h3>
+    <h2>Ακολουθήστε μας στο Instagram</h2>
     <div class="icons">
         <a href="https://www.instagram.com/kostas_dimo/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
     </div>
