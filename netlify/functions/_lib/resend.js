@@ -14,21 +14,23 @@ function unsubscribeFooterHtml(waitlistId) {
   return `
     <p style="margin-top:32px;padding-top:16px;border-top:1px solid #ddd;font-size:12px;color:#888;">
       Λαμβάνετε αυτό το email επειδή εγγραφήκατε στη λίστα ενημέρωσης διαθεσιμότητας
-      στο House Rentals. Αν δεν θέλετε άλλες ειδοποιήσεις για αυτό το διαμέρισμα,
+      στο House Rentals. Αν δεν θέλετε άλλες ειδοποιήσεις,
       <a href="${url}" style="color:#888;">πατήστε εδώ για διαγραφή</a>.
     </p>`;
 }
 
-async function sendConfirmationEmail({ to, waitlistId, locationName, unitLabel }) {
+async function sendConfirmationEmail({ to, waitlistId, locationName, unitLabel, general = false }) {
   const resend = getResend();
   await resend.emails.send({
     from: config.RESEND_FROM_EMAIL(),
     to,
-    subject: `Ευχαριστούμε για το ενδιαφέρον — ${locationName}`,
+    subject: general ? 'Ευχαριστούμε για το ενδιαφέρον — Ενοικιάσεις Διαμερισμάτων' : `Ευχαριστούμε για το ενδιαφέρον — ${locationName}`,
     html: `
       <div style="font-family:sans-serif;font-size:15px;color:#222;line-height:1.5;">
-        <p>Σας ευχαριστούμε που ενδιαφερθήκατε για το διαμέρισμα${unitLabel ? ` (${unitLabel})` : ''}
-        στην περιοχή <strong>${locationName}</strong>.</p>
+        ${general
+          ? `<p>Σας ευχαριστούμε! Γραφτήκατε στη λίστα για <strong>${locationName}</strong>.</p>`
+          : `<p>Σας ευχαριστούμε που ενδιαφερθήκατε για το διαμέρισμα${unitLabel ? ` (${unitLabel})` : ''}
+        στην περιοχή <strong>${locationName}</strong>.</p>`}
         <p>Θα σας ενημερώσουμε αυτόματα με email μόλις ελευθερωθεί.</p>
         ${unsubscribeFooterHtml(waitlistId)}
       </div>`,

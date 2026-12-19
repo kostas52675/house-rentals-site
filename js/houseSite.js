@@ -192,7 +192,7 @@ function drawPropertyGrid(overrides) {
         .join(' · ');
       notice.innerHTML = `
         <p class="all-rented-notice__title">Θες να μάθεις πρώτος όταν ελευθερωθεί ένα;</p>
-        <p>Άφησε το email σου σε μια περιοχή και σου στέλνουμε μήνυμα μόλις ελευθερωθεί ένα διαμέρισμα: ${areaLinks}</p>
+        <p><a href="#heroWaitlist">Άφησε το email σου</a> και σου στέλνουμε μήνυμα μόλις ελευθερωθεί ένα διαμέρισμα. Δες και τις περιοχές: ${areaLinks}</p>
         <p>Ή ρώτα μας απευθείας πότε ελευθερώνεται το επόμενο:</p>
         <p class="all-rented-notice__actions">
           <a class="hero-cta hero-cta--secondary" href="${wa}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Ρώτα στο WhatsApp</a>
@@ -321,11 +321,60 @@ function setAllRentedMode(on) {
     heroNote = document.createElement('p');
     heroNote.id = 'heroRentedNote';
     heroNote.className = 'hero-rented-note';
-    heroNote.textContent = 'Αυτή τη στιγμή όλα είναι νοικιασμένα. Άφησε το email σου και σε ειδοποιούμε μόλις ελευθερωθεί ένα.';
+    heroNote.textContent = 'Αυτή τη στιγμή όλα είναι νοικιασμένα. Άφησε το email σου και σε ειδοποιούμε μόλις ελευθερωθεί οποιοδήποτε.';
     tagline.after(heroNote);
   } else if (!on && heroNote) {
     heroNote.remove();
   }
+  if (heroCta) heroCta.hidden = on; // τη θέση του την παίρνει η φόρμα email
+  let heroForm = document.getElementById('heroWaitlist');
+  if (on && heroNote && !heroForm) {
+    heroForm = buildHeroWaitlistForm();
+    heroNote.after(heroForm);
+  } else if (!on && heroForm) {
+    heroForm.remove();
+  }
+}
+
+// Γενική λίστα αναμονής (uxslop 19/12): ένα πεδίο, ένα κουμπί, ειδοποίηση για
+// οποιοδήποτε διαμέρισμα ελευθερωθεί (unitId "all" στο /api/waitlist-signup).
+function buildHeroWaitlistForm() {
+  const form = document.createElement('form');
+  form.id = 'heroWaitlist';
+  form.className = 'hero-waitlist';
+  form.noValidate = false;
+  form.innerHTML = `
+    <label class="sr-only" for="heroWaitlistEmail">Το email σου</label>
+    <input id="heroWaitlistEmail" type="email" name="email" required autocomplete="email" placeholder="Το email σου">
+    <p class="waitlist-hidden-field" aria-hidden="true"><label>Μην το συμπληρώσεις <input type="text" name="botField" tabindex="-1" autocomplete="off"></label></p>
+    <button type="submit">Ειδοποίησέ με</button>
+    <p class="hero-waitlist__msg" role="status" aria-live="polite"></p>`;
+  const msg = form.querySelector('.hero-waitlist__msg');
+  const btn = form.querySelector('button');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    btn.disabled = true;
+    btn.textContent = 'Αποστολή...';
+    msg.textContent = '';
+    try {
+      const res = await fetch('/api/waitlist-signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ unitId: 'all', email: form.email.value, botField: form.botField.value }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Κάτι πήγε στραβά.');
+      form.email.value = '';
+      msg.textContent = 'Ευχαριστούμε! Θα σου στείλουμε email μόλις ελευθερωθεί ένα διαμέρισμα. Δες το email σου για επιβεβαίωση.';
+      btn.textContent = 'Έτοιμο ✓';
+    } catch (err) {
+      msg.textContent = (err.message || 'Κάτι πήγε στραβά.') + ' Ή γράψε μας στο WhatsApp.';
+      btn.disabled = false;
+      btn.textContent = 'Ειδοποίησέ με';
+    }
+  });
+  return form;
 }
 
 function bindCardCta(card) {

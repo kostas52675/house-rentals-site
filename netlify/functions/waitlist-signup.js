@@ -33,6 +33,44 @@ exports.handler = async (event) => {
   const name = cleanText(payload.name, 100);
   const phone = cleanText(payload.phone, 40);
 
+  // Γενική λίστα (19/12/2026): unitId "all" = «ειδοποίησέ με για οποιοδήποτε
+  // διαμέρισμα». Χωρίς αλλαγή σχήματος στη βάση: γράφεται μία εγγραφή ανά
+  // διαμέρισμα στον ίδιο πίνακα waitlist, οπότε όταν ο admin ελευθερώσει
+  // οποιοδήποτε, το υπάρχον email διαθεσιμότητας φεύγει κανονικά.
+  if (unitId === 'all' && isValidEmail(email)) {
+    try {
+      const supabase = getSupabase();
+      const { data: units, error: unitsError } = await supabase.from('units').select('id');
+      if (unitsError) throw unitsError;
+      if (!units || units.length === 0) throw new Error('no units');
+
+      const { data: rows, error: upsertError } = await supabase
+        .from('waitlist')
+        .upsert(
+          units.map((u) => ({ unit_id: u.id, email, name, phone, notified_at: null, unsubscribed: false })),
+          { onConflict: 'unit_id,email' }
+        )
+        .select('id');
+      if (upsertError) throw upsertError;
+
+      await sendConfirmationEmail({
+        to: email,
+        waitlistId: rows[0].id,
+        locationName: 'όλες τις περιοχές (Ηλιούπολη, Αργυρούπολη, Κόρμπι, Βύρωνας)',
+        unitLabel: null,
+        general: true,
+      });
+
+      return { statusCode: 200, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ok: true }) };
+    } catch (err) {
+      return {
+        statusCode: 500,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ error: 'Κάτι πήγε στραβά. Δοκιμάστε ξανά αργότερα.' }),
+      };
+    }
+  }
+
   if (!unitId || !isValidEmail(email)) {
     return {
       statusCode: 400,

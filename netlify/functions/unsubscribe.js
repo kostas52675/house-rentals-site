@@ -25,16 +25,22 @@ exports.handler = async (event) => {
 
   try {
     const supabase = getSupabase();
-    const { error } = await supabase
+    // Διαγραφή από ΟΛΕΣ τις ειδοποιήσεις αυτού του email (19/12/2026): με τη
+    // γενική λίστα ένα email έχει μία εγγραφή ανά διαμέρισμα.
+    const { data: row, error: findError } = await supabase
       .from('waitlist')
-      .update({ unsubscribed: true })
-      .eq('id', waitlistId);
+      .select('email')
+      .eq('id', waitlistId)
+      .maybeSingle();
+    if (findError) throw findError;
+    const query = supabase.from('waitlist').update({ unsubscribed: true });
+    const { error } = row ? await query.eq('email', row.email) : await query.eq('id', waitlistId);
     if (error) throw error;
 
     return {
       statusCode: 200,
       headers: { 'Content-Type': 'text/html; charset=utf-8' },
-      body: htmlPage('Διαγραφήκατε επιτυχώς — δεν θα λάβετε άλλες ειδοποιήσεις για αυτό το διαμέρισμα.'),
+      body: htmlPage('Διαγραφήκατε επιτυχώς — δεν θα λάβετε άλλες ειδοποιήσεις.'),
     };
   } catch (err) {
     return {
