@@ -10,6 +10,8 @@
 | cro, copywriting, copy-editing, marketing-psychology, schema | github.com/coreyhaines31/marketingskills | MIT | μετατροπή επισκεπτών σε επαφές, κείμενα, εμπιστοσύνη, structured data |
 | web-design-guidelines | github.com/vercel-labs/agent-skills | MIT | έλεγχος κώδικα UI με τους κανόνες Web Interface Guidelines της Vercel |
 | webapp-testing | github.com/anthropics/skills | Apache 2.0 | δοκιμές σελίδας με Playwright (κλικ, φόρμες, screenshots) |
+| ai-seo | github.com/coreyhaines31/marketingskills (χωρίς evals) | MIT | ορατότητα σε ChatGPT, Perplexity, AI Overviews, llms.txt |
+| motionsites-web-builder | github.com/Motionsites-AI/claude-skill (χωρίς τους φακέλους examples/media, που δεν επιτρέπεται να αναδημοσιευτούν) | MIT | κινηματογραφικά hero και εφέ· από εδώ η μαύρη ενότητα με τις λέξεις που φωτίζονται |
 
 Σημειώσεις:
 - Το impeccable κατεβάζει μόνο του το εργαλείο του (engine) από τα GitHub releases του, με έλεγχο checksum. Δεν μπαίνει στο repo.

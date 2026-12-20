@@ -1,0 +1,1005 @@
+/* GFS Didot (SIL OFL 1.1, Greek Font Society): ελληνικό Didot για τους τίτλους. */
+@font-face {
+    font-family: 'GFS Didot';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/assets/fonts/gfsdidot-greek.woff2') format('woff2');
+    unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+@font-face {
+    font-family: 'GFS Didot';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/assets/fonts/gfsdidot-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Commissioner (SIL OFL 1.1, σχεδιαστής Κώστας Μπαρτσόκας), τοπικά: χωρίς αναμονή για Google Fonts. */
+/* greek */
+@font-face {
+    font-family: 'Commissioner';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('/assets/fonts/commissioner-greek.woff2') format('woff2');
+    unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* latin-ext */
+@font-face {
+    font-family: 'Commissioner';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('/assets/fonts/commissioner-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+    font-family: 'Commissioner';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('/assets/fonts/commissioner-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ============================================================
+   ΦΩΤΕΙΝΟΣ ΣΧΕΔΙΑΣΜΟΣ (19/12/2026)
+   Πρότυπο: οι καλύτερες σελίδες ενοικίασης (Airbnb, Blueground,
+   βραβευμένες σελίδες πολυκατοικιών): λευκό/ζεστό φόντο, σκούρο
+   κείμενο, ΕΝΑ χρώμα για τα κουμπιά, μεγάλες φωτογραφίες με
+   στρογγυλές γωνίες, καθαρές κάρτες, απλές ετικέτες.
+   Φορτώνει ΜΕΤΑ το houseSite.css και το υπερισχύει. Για επαναφορά
+   του παλιού σκούρου στυλ: σβήσε τη γραμμή theme.css από τις σελίδες.
+   ============================================================ */
+:root {
+    --bg: #FAFAF8;          /* σχεδόν λευκό */
+    --surface: #FFFFFF;
+    --stone: #F1F1EE;       /* ουδέτερο ανοιχτό γκρι για ενότητες */
+    --ink: #1B2430;         /* κείμενο / τίτλοι */
+    --muted: #5B6672;       /* δευτερεύον κείμενο (7:1 στο λευκό) */
+    --line: #E3E3DF;
+    --accent: #1F3A5F;      /* κλασικό σκούρο μπλε: κουμπιά (11:1 με λευκό) */
+    --accent-dark: #142841;
+    --accent-soft: #E9EEF4;
+    --sea: #1F4E6B;         /* βαθύ μπλε Αιγαίου, για λεπτομέρειες */
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 1px 2px rgba(27, 36, 48, .06), 0 8px 24px rgba(27, 36, 48, .08);
+    --shadow-lg: 0 2px 4px rgba(27, 36, 48, .06), 0 18px 40px rgba(27, 36, 48, .12);
+    --font: 'Commissioner', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+html { background: var(--bg); scroll-behavior: smooth; }
+body {
+    font-family: var(--font);
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+    font-size: 16px;
+}
+body::after { display: none !important; }
+::selection { background: var(--accent-soft); color: var(--ink); }
+a { color: var(--accent); }
+h1, h2, h3, h4 { color: var(--ink); font-family: var(--font); letter-spacing: -0.015em; }
+:focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; }
+
+/* ---------- Κεφαλίδα (ίδια σε όλες τις σελίδες) ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(250, 250, 248, .96);
+    border-bottom: 1px solid var(--line);
+}
+.site-header__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+}
+.brand-mark { width: 32px; height: 32px; fill: var(--accent); flex: none; }
+.site-header .navbar {
+    margin: 0 0 0 auto;
+    padding: 0;
+    width: auto;
+    max-width: none;
+    background: none;
+    border: 0;
+    box-shadow: none;
+}
+.site-header .navbar ul {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: none;
+}
+.site-header .navbar a {
+    display: block;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: .98rem;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 999px;
+    transition: background-color .15s ease;
+}
+.site-header .navbar a:hover { background: var(--stone); }
+.site-header .navbar a[aria-current="page"] {
+    background: none;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+    text-decoration-color: var(--accent);
+}
+.header-call {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color .15s ease;
+}
+.header-call:hover { background: var(--accent-dark); color: #fff; }
+.header-call svg { width: 18px; height: 18px; fill: currentColor; }
+
+@media (max-width: 900px) {
+    .site-header__inner { flex-wrap: wrap; gap: 8px 12px; padding: 10px 16px; }
+    .site-header .navbar { order: 3; width: 100%; margin: 0; overflow-x: auto; }
+    .site-header .navbar ul { gap: 0; }
+    .site-header .navbar a { padding: 8px 10px; font-size: .92rem; white-space: nowrap; }
+    .header-call { margin-left: auto; padding: 9px 14px; }
+}
+@media (max-width: 420px) {
+    .brand span { font-size: .95rem; }
+    .header-call span { display: none; }
+    .header-call { padding: 10px; }
+    .header-call::after { content: "Κλήση"; }
+}
+
+/* ---------- Αρχική: hero με κείμενο αριστερά, φωτογραφίες δεξιά ---------- */
+.hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 56px 24px 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 48px;
+    align-items: center;
+}
+.hero .hero-content {
+    position: static;
+    min-height: 0;
+    padding: 0;
+    display: block;
+    text-align: left;
+    color: var(--ink);
+}
+.hero .hero-content::before { display: none; }
+.hero .hero-eyebrow {
+    display: inline-block;
+    margin: 0 0 16px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-size: .82rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+    text-transform: none;
+}
+.hero .hero-eyebrow::before, .hero .hero-eyebrow::after { display: none; }
+.hero #title {
+    font-family: var(--font);
+    font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+    line-height: 1.08;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    text-shadow: none;
+    margin: 0 0 18px;
+    max-width: 18ch;
+}
+.hero .hero-tagline {
+    font-size: 1.12rem;
+    color: var(--muted);
+    max-width: 40ch;
+    margin: 0 0 28px;
+    text-shadow: none;
+    text-align: left;
+}
+.hero .hero-actions { justify-content: flex-start; gap: 12px; margin: 0 0 24px; }
+
+/* Κουμπιά: ένα κύριο χρώμα, ένα δευτερεύον με περίγραμμα. */
+.hero-cta,
+.property-cta,
+.unit-cta,
+.waitlist-submit,
+.contact-form button,
+#applyFilters {
+    font-family: var(--font);
+    background: var(--accent);
+    color: #fff;
+    border: 0;
+    border-radius: 999px;
+    padding: 13px 24px;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: none;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .15s ease, transform .15s ease;
+}
+.hero-cta:hover,
+.property-cta:hover,
+.unit-cta:hover,
+.waitlist-submit:hover,
+.contact-form button:hover,
+#applyFilters:hover { background: var(--accent-dark); color: #fff; }
+.hero-cta:active, .property-cta:active, .unit-cta:active { transform: translateY(1px); }
+.hero-cta--secondary,
+.unit-cta--secondary {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+}
+.hero-cta--secondary:hover,
+.unit-cta--secondary:hover { background: var(--stone); color: var(--ink); }
+.unit-cta--whatsapp, .contact-app--whatsapp { background: var(--accent); color: #fff; }
+.unit-cta--whatsapp:hover { background: var(--accent-dark); }
+
+/* Αναζήτηση: λευκή «κάψουλα» όπως στις μεγάλες πλατφόρμες. */
+.hero .search-container,
+.hero-content .search-container {
+    margin: 0;
+    width: 100%;
+    max-width: 520px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    box-shadow: var(--shadow);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+.search-input { color: var(--ink); background: transparent; font-family: var(--font); }
+.search-input::placeholder { color: var(--muted); }
+.search-container button { color: var(--ink); background: transparent; }
+.search-container #searchSubmit { background: var(--accent); color: #fff; border-radius: 999px; }
+.ui-icon { color: currentColor; }
+#list { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-lg); }
+.result-card { color: var(--ink); }
+.result-area, .result-price { color: var(--ink); }
+.result-meta, .result-price span { color: var(--muted); }
+#filterPanel { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-lg); }
+#filterPanel label { color: var(--ink); }
+#filterPanel input { background: var(--bg); color: var(--ink); border: 1px solid var(--line); }
+
+/* Όλα νοικιασμένα: φόρμα email στη θέση των κουμπιών. */
+.hero .hero-rented-note,
+body.all-rented .hero .hero-rented-note {
+    font-family: var(--font);
+    font-weight: 600;
+    font-size: clamp(1.15rem, 1.7vw, 1.35rem);
+    line-height: 1.4;
+    color: var(--ink);
+    text-shadow: none;
+    text-align: left;
+    max-width: 34ch;
+    margin: 0 0 18px;
+    padding: 0;
+    background: none;
+    border: 0;
+}
+.hero .hero-rented-note__facts {
+    font-family: var(--font);
+    font-size: .95rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-shadow: none;
+    margin-bottom: 8px;
+}
+.hero .hero-waitlist { justify-content: flex-start; width: 100%; max-width: 520px; margin: 0 0 8px; }
+.hero .hero-waitlist input[type="email"] {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid #C9CCD1;
+}
+.hero .hero-waitlist input[type="email"]::placeholder { color: var(--muted); }
+.hero .hero-waitlist input[type="email"]:focus-visible { outline: 3px solid var(--sea); }
+.hero .hero-waitlist button { background: var(--accent); color: #fff; }
+.hero .hero-waitlist button:hover { background: var(--accent-dark); }
+.hero .hero-waitlist button:focus-visible { outline: 3px solid var(--sea); }
+.hero .hero-waitlist__hint { text-align: left; color: var(--muted); text-shadow: none; }
+.hero .hero-waitlist__msg { color: var(--sea); text-shadow: none; }
+
+/* Φωτογραφίες: μία μεγάλη + τρεις μικρές, όπως η γκαλερί στις αγγελίες. */
+.hero-media {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 8px;
+    height: clamp(380px, 44vw, 540px);
+}
+.hero-photo { margin: 0; position: relative; overflow: hidden; border-radius: var(--radius-sm); background: var(--stone); }
+.hero-photo--main { grid-row: 1 / span 3; border-radius: var(--radius) var(--radius-sm) var(--radius-sm) var(--radius); }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-photo figcaption {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .94);
+    color: var(--ink);
+    font-size: .8rem;
+    font-weight: 600;
+}
+.hero-badge {
+    position: absolute;
+    left: -18px;
+    top: 24px;
+    margin: 0;
+    padding: 12px 16px;
+    background: var(--surface);
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    color: var(--ink);
+    font-size: .92rem;
+}
+.hero-badge strong { color: var(--accent); font-size: 1.1rem; }
+
+@media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 28px; padding: 28px 16px 24px; }
+    .hero #title { font-size: clamp(1.9rem, 7.4vw, 2.5rem); }
+    .hero .hero-tagline { font-size: 1.02rem; margin-bottom: 20px; }
+    .hero-media { height: auto; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: auto auto; }
+    .hero-photo--main { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 3; border-radius: var(--radius); }
+    .hero-photo:not(.hero-photo--main) { aspect-ratio: 1 / 1; }
+    .hero-badge { left: 10px; top: 10px; padding: 8px 12px; font-size: .85rem; }
+    .hero .search-container { max-width: none; }
+}
+@media (max-width: 480px) {
+    .hero .hero-actions .hero-cta { flex: 1 1 100%; text-align: center; justify-content: center; }
+}
+
+/* ---------- Ενότητες αρχικής ---------- */
+main { max-width: none; }
+.locations-header { padding: 48px 24px 8px; text-align: center; }
+.locations-header h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; color: var(--ink); margin: 0 0 8px; }
+.locations-header p { color: var(--muted); }
+.locations-header::after { display: none; }
+
+.all-rented-notice {
+    max-width: 760px;
+    margin: 16px auto 28px;
+    padding: 20px 24px;
+    background: var(--accent-soft);
+    color: var(--ink);
+    border: 0;
+    border-radius: var(--radius);
+    box-shadow: none;
+    text-align: left;
+}
+.all-rented-notice__title { color: var(--ink); }
+.all-rented-notice a { color: var(--accent-dark); }
+.all-rented-notice__actions { justify-content: flex-start; }
+.all-rented-notice__actions .hero-cta { color: #fff; }
+.all-rented-notice__actions .hero-cta--secondary { color: #fff; background: var(--accent); border: 0; }
+
+/* ---------- Κάρτες περιοχών ---------- */
+.property-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 28px 24px;
+}
+.property-card {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+    color: var(--ink);
+    text-align: left;
+}
+.property-carousel { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 3.4; height: auto; background: var(--stone); }
+.carousel-track, .carousel-slide { height: 100%; }
+.property-status-badge {
+    top: 12px;
+    left: 12px;
+    background: rgba(255, 255, 255, .95);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: .8rem;
+    border-radius: 999px;
+    padding: 5px 11px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
+}
+.property-status-badge--available { background: var(--accent); color: #fff; }
+.carousel-arrow { background: rgba(255, 255, 255, .95); color: var(--ink); }
+.carousel-dot { background: rgba(255, 255, 255, .6); }
+.carousel-dot.active { background: #fff; }
+.property-info { padding: 14px 2px 0; text-align: left; }
+.property-info h3 { font-size: 1.15rem; font-weight: 700; margin: 0 0 4px; color: var(--ink); }
+.property-specs { color: var(--muted); margin: 0 0 14px; font-size: .96rem; }
+.property-info .property-cta { padding: 11px 18px; font-size: .95rem; }
+.property-link { color: var(--ink); font-weight: 500; }
+.property-link:hover { color: var(--accent); }
+@media (hover: hover) {
+    .property-card:hover .carousel-slide { transform: scale(1.03); }
+}
+.carousel-slide { transition: transform .3s ease; }
+
+/* ---------- «Πώς νοικιάζεις από εμάς» ---------- */
+.trust-section {
+    max-width: none;
+    margin: 72px 0 0;
+    padding: 64px 24px;
+    background: var(--stone);
+    color: var(--ink);
+    text-align: center;
+}
+.trust-section h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; color: var(--ink); }
+.trust-facts { color: var(--muted); margin: -6px 0 28px; }
+.trust-list { max-width: 1100px; margin: 0 auto 32px; gap: 20px; }
+.trust-item,
+.trust-steps .trust-item {
+    background: var(--surface);
+    border: 0;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    color: var(--ink);
+    text-align: left;
+    padding: 64px 24px 24px;
+}
+.trust-item strong { color: var(--ink); font-size: 1.08rem; }
+.trust-item p { color: var(--muted); }
+.trust-steps .trust-item::before { background: var(--accent); top: 22px; left: 24px; width: 30px; height: 30px; }
+
+/* ---------- Υποσέλιδο ---------- */
+.sitefooter { background: var(--ink); color: #E9ECEF; margin-top: 0; border-radius: 0; border: 0; box-shadow: none; }
+.sitefooter h3, .sitefooter > h3, .footer-section h3 { color: #fff; }
+.footer-section a, .contact-link, .emailLink { color: #E9ECEF; }
+.footer-section a:hover, .contact-link:hover, .emailLink:hover { color: #fff; }
+.footer-bottom { color: #B9C1C9; border-top-color: rgba(255, 255, 255, .12); }
+.icons a { color: #fff; }
+.contact-app--viber { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.5); }
+
+/* ---------- Σελίδες περιοχών ---------- */
+.location-hero {
+    max-width: 1200px;
+    margin: 24px auto 0;
+    padding: 0 24px;
+    min-height: 0;
+    height: auto;
+    border-radius: 0;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 40px;
+    align-items: center;
+    background: none;
+    box-shadow: none;
+    overflow: visible;
+}
+.location-hero-photo {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    height: auto;
+    border-radius: var(--radius);
+    background-size: cover;
+    background-position: center;
+}
+.location-hero-overlay { display: none; }
+.location-hero-info {
+    position: static;
+    padding: 0;
+    color: var(--ink);
+    text-align: left;
+    background: none;
+}
+.location-hero-info #locationName,
+.location-hero-info h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    text-shadow: none;
+    margin: 0 0 8px;
+}
+.location-address { color: var(--muted); text-shadow: none; margin: 0 0 6px; }
+.location-summary { color: var(--ink); font-weight: 600; text-shadow: none; font-size: 1.05rem; }
+.location-hero-cta p { color: var(--muted); }
+.location-hero-cta .hero-cta { color: #fff; }
+
+.units-grid {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 24px;
+    gap: 20px;
+}
+.unit-card {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: none;
+}
+.unit-card--best { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.unit-floor { color: var(--ink); font-weight: 700; }
+.unit-stat-value { color: var(--ink); }
+.unit-stat-label { color: var(--muted); }
+.unit-best-badge { background: var(--accent); color: #fff; }
+.unit-best-badge--rented { background: var(--stone); color: var(--ink); }
+.unit-cta--waitlist { background: var(--ink); color: #fff; }
+.unit-cta--waitlist:hover { background: #000; }
+
+/* Χάρτης: κρατά τη θέση του πριν φορτώσει (χωρίς «πήδημα» της σελίδας). */
+.location-map { max-width: 1200px; margin: 0 auto 56px; padding: 0 24px; }
+.location-map iframe { display: block; width: 100%; height: 320px; border-radius: var(--radius); background: var(--stone); }
+
+@media (max-width: 900px) {
+    .location-hero { grid-template-columns: 1fr; gap: 20px; padding: 0 16px; margin-top: 16px; }
+    .units-grid, .location-map { padding: 0 16px; }
+}
+
+/* ---------- Σελίδες κειμένου (Ποιοι είμαστε, Υπηρεσίες, Επικοινωνία) ---------- */
+.page-content {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 24px 72px;
+    color: var(--ink);
+    background: none;
+    box-shadow: none;
+    border: 0;
+}
+.page-content h1 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -0.03em; margin: 0 0 20px; }
+.page-content h2 { font-size: 1.5rem; font-weight: 700; color: var(--ink); }
+.page-content h3 { color: var(--ink); }
+.page-content p, .page-content li { color: #36404B; }
+.lang-en, .value-item .lang-en { color: var(--muted); }
+.value-item, .step, .contact-info-block, .admin-login-box, .admin-panel, .admin-unit-row {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: none;
+    color: var(--ink);
+}
+.value-item strong, .step-body h4 { color: var(--ink); }
+.step-body p { color: var(--muted); }
+.step-number { background: var(--accent); color: #fff; }
+.building-strip img { border-radius: var(--radius); }
+.building-strip figcaption { color: var(--muted); }
+.page-cta-row .hero-cta--secondary { color: var(--ink); }
+
+/* Φόρμες */
+.contact-form input,
+.contact-form textarea,
+.waitlist-form input,
+.admin-login-box input {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid #C9CCD1;
+    border-radius: var(--radius-sm);
+    font-family: var(--font);
+}
+.contact-form label, .waitlist-form label { color: var(--ink); }
+.contact-map iframe { border-radius: var(--radius); }
+
+/* Παράθυρο λίστας αναμονής */
+.waitlist-modal { background: var(--surface); color: var(--ink); border-radius: 20px; box-shadow: var(--shadow-lg); }
+.waitlist-modal h3 { color: var(--ink); }
+.waitlist-modal-subtitle { color: var(--muted); }
+.waitlist-modal-close { color: var(--ink); }
+.waitlist-form-message--success { color: #1F3A5F; }
+.waitlist-form-message--error { color: #B3261E; }
+
+/* Admin */
+.admin-unit-label { color: var(--ink); }
+.admin-unit-meta { color: var(--muted); }
+#titleBox { background: none; box-shadow: none; }
+#titleBox #title { color: var(--ink); text-shadow: none; }
+
+/* Πλωτό κουμπί WhatsApp */
+.contact-fab { background: var(--accent); color: #fff; box-shadow: var(--shadow-lg); }
+.contact-fab:hover { background: var(--accent-dark); }
+
+/* Skip link */
+.skip-link { background: var(--ink); color: #fff; }
+
+/* Λιγότερη κίνηση όταν ζητείται. */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .carousel-slide, .hero-cta, .property-cta { transition: none; }
+}
+
+/* ---------- Διορθώσεις μετά τον πρώτο έλεγχο ---------- */
+body { margin: 0; }
+h1, h2, h3, h4,
+.locations-header h2,
+.trust-section h2,
+.page-content h1, .page-content h2,
+.location-hero-info h1,
+#locationName,
+.hero #title,
+.all-rented-notice__title { font-family: var(--font) !important; }
+.locations-header { padding-top: 24px; }
+.hero { padding-bottom: 24px; }
+@media (max-width: 900px) {
+    .site-header .navbar ul { flex-wrap: nowrap; justify-content: flex-start; }
+    .site-header .navbar a[aria-current="page"] { text-underline-offset: 5px; }
+}
+/* Η μεγάλη φωτογραφία κόβεται λίγο στο κάτω μέρος. */
+.hero-photo--main img { height: 106%; object-position: center top; }
+.property-info .property-cta { width: 100%; justify-content: center; text-align: center; }
+.unit-card { text-align: left; }
+.unit-floor { text-align: left; }
+.unit-stats { justify-content: flex-start; gap: 22px; }
+.locations-header { margin-top: 0; }
+.contact-info-block { padding: 18px 20px; }
+.contact-info-block a,
+.contact-info-block .contact-link,
+.contact-info-block .emailLink { color: var(--ink); }
+.contact-info-block .contact-app { color: #fff; }
+@media (max-width: 480px) {
+    .site-header .navbar a { padding: 8px 8px; font-size: .88rem; }
+}
+/* Πράσινο WhatsApp λίγο πιο σκούρο: αντίθεση 5:1 με το λευκό κείμενο. */
+.unit-cta--whatsapp, .contact-app--whatsapp, .contact-fab,
+.all-rented-notice__actions .hero-cta--secondary,
+.property-status-badge--available { background: var(--accent); }
+.step-body h2 { font-size: 1.1rem; margin: 0 0 6px; }
+.footer-section h2 { color: #fff; font-size: 1.1rem; font-weight: 700; margin: 0 0 16px; }
+.sitefooter > h2 { text-align: center; color: #fff; margin: 8px 0 12px; font-size: 1rem; font-weight: 600; }
+.footercontent { max-width: 1100px; margin: 0 auto; }
+
+/* 19/12 βράδυ: πιο κλασικό (ζήτηση ιδιοκτήτη): ένα σκούρο μπλε για όλα τα κουμπιά, χωρίς πράσινο/κόκκινο. */
+.all-rented-notice__actions .hero-cta--secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.all-rented-notice__actions .hero-cta--secondary:hover { background: var(--stone); color: var(--ink); }
+.hero-badge strong { color: var(--ink); }
+.unit-cta--waitlist { background: var(--accent); }
+.unit-cta--waitlist:hover { background: var(--accent-dark); }
+.sitefooter .footer-section a.contact-app--whatsapp { background: transparent; border: 1px solid rgba(255,255,255,.5); }
+.contact-info-block a.contact-app--viber { background: var(--accent); border: 0; }
+
+/* 19/12 βράδυ: παλέτα «Μαύρο και σαμπάνια» (πρότυπο: πολυτελείς σελίδες ακινήτων). Οι εναλλακτικές είναι στο git history. */
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--stone:#F4F1EB;--ink:#1C1C1C;--muted:#5C5852;--line:#E4DDD0;--accent:#1C1C1C;--accent-dark:#000000;--accent-soft:#EFE6D3;--sea:#8A6D3B;--gold:#B8975A}
+.site-header{background:rgba(255,255,255,.96)}
+.brand-mark{fill:var(--gold)}
+.hero .hero-eyebrow{background:transparent;color:#7A5E2E;padding:0;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
+.hero-badge strong{color:#8A6D3B}
+.trust-steps .trust-item::before{background:var(--gold);color:#1C1C1C}
+.site-header .navbar a[aria-current="page"]{text-decoration-color:var(--gold)}
+.all-rented-notice{background:#F1EBDF}
+.sitefooter{background:#1C1C1C}
+
+/* ============================================================
+   ΚΙΝΗΜΑΤΟΓΡΑΦΙΚΟ ΣΤΡΩΜΑ, ΚΛΑΣΙΚΟ (20/12/2026)
+   Skills: frontend-design (μία δυνατή ιδέα, όχι template), impeccable
+   animate (μία στιγμή, μόνο opacity/transform, reduced motion).
+   - Τίτλοι σε GFS Didot: το ελληνικό Didot της Ελληνικής Εταιρείας
+     Τυπογραφίας. Κλασικό και ελληνικό, όχι μια ακόμα serif.
+   - Η κινηματογραφική στιγμή: περιήγηση στα 4 κτίρια στην αρχική.
+   - Μικρές γωνίες (4–6px) αντί για «στρογγυλές κάρτες».
+   ============================================================ */
+:root {
+    --display: 'GFS Didot', 'Didot', 'Bodoni 72', Georgia, serif;
+    --r-photo: 6px;
+    --r-ctl: 4px;
+    --gold-text: #7A5E2E;   /* χρυσό για κείμενο σε ανοιχτό φόντο (6:1) */
+    --gold-light: #DCC79E;  /* χρυσό για κείμενο σε σκούρο φόντο */
+}
+h1, h2,
+.hero #title,
+.locations-header h2,
+.trust-section h2,
+.page-content h1, .page-content h2,
+.location-hero-info h1,
+#locationName { font-family: var(--display) !important; font-weight: 400 !important; letter-spacing: -0.005em; }
+.page-content h2 { font-size: 1.7rem; margin: 48px 0 16px; }
+.step-body h2 { font-family: var(--font) !important; font-weight: 700 !important; font-size: 1.1rem; }
+.brand span { font-family: var(--display); font-weight: 400; font-size: 1.2rem; letter-spacing: 0; }
+
+/* Κουμπιά και πεδία: κλασικές μικρές γωνίες. */
+.hero-cta, .property-cta, .unit-cta, .waitlist-submit, .contact-form button, #applyFilters,
+.header-call, .hero .hero-waitlist input[type="email"], .hero .hero-waitlist button,
+.contact-app, .contact-fab, .all-rented-notice__actions .hero-cta { border-radius: var(--r-ctl) !important; }
+.hero .search-container, .hero-content .search-container { border-radius: var(--r-ctl); }
+.property-carousel, .location-hero-photo, .location-map iframe, .building-strip img, .contact-map iframe { border-radius: var(--r-photo); }
+.trust-item, .trust-steps .trust-item, .unit-card, .value-item, .step, .contact-info-block, .all-rented-notice, .waitlist-modal { border-radius: var(--r-photo); }
+.trust-item, .trust-steps .trust-item { box-shadow: none; border: 1px solid var(--line); }
+.property-status-badge { border-radius: var(--r-ctl); }
+
+/* ---------- Hero ---------- */
+.hero { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.1fr); gap: 56px; padding-top: 48px; }
+.hero #title { font-size: clamp(2.5rem, 4.8vw, 4.3rem); line-height: 1.04; max-width: 14ch; margin-bottom: 22px; }
+.hero .hero-rented-note__facts { color: var(--gold-text); font-weight: 600; }
+
+/* Μία είσοδος, μία φορά: ο τίτλος και η φωτογραφία εμφανίζονται μαζί. */
+@keyframes heroIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.hero .hero-content > * { animation: heroIn .7s cubic-bezier(.16, 1, .3, 1) both; }
+.hero .hero-content > :nth-child(2) { animation-delay: .08s; }
+.hero .hero-content > :nth-child(n+3) { animation-delay: .16s; }
+.hero-media { animation: heroIn .9s cubic-bezier(.16, 1, .3, 1) .1s both; }
+
+/* Η «σκηνή»: μεγάλη φωτογραφία που αλλάζει κτίριο. */
+.hero-media {
+    display: block;
+    height: auto;
+    position: relative;
+}
+.tour-stage {
+    position: relative;
+    aspect-ratio: 4 / 4.4;
+    max-height: 70vh;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--r-photo);
+    background: #2A2723;
+}
+.tour-slide {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+.tour-slide.is-active { opacity: 1; }
+.tour-slide img { width: 100%; height: 106%; object-fit: cover; object-position: center top; display: block; transform-origin: 60% 40%; }
+@keyframes tourPush { from { transform: scale(1); } to { transform: scale(1.07); } }
+.tour-slide.is-active img { animation: tourPush 7s linear both; }
+.hero-media.is-paused .tour-slide img,
+.hero-media.is-offscreen .tour-slide img { animation-play-state: paused; }
+/* Σκίαση μόνο στο κάτω μέρος, για τη λεζάντα. */
+.tour-slide::after {
+    content: "";
+    position: absolute;
+    inset: 55% 0 0 0;
+    background: linear-gradient(to top, rgba(20, 18, 15, .72), rgba(20, 18, 15, 0));
+    pointer-events: none;
+}
+.tour-caption {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 20px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: #fff;
+    background: none;
+    padding: 0;
+    margin: 0;
+    border-radius: 0;
+}
+.tour-area { font-family: var(--display); font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.05; }
+.tour-addr { font-size: .95rem; color: var(--gold-light); letter-spacing: .01em; }
+.tour-toggle {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .9);
+    color: var(--ink);
+    cursor: pointer;
+}
+.tour-toggle svg { width: 16px; height: 16px; fill: currentColor; }
+.tour-toggle[data-state="playing"] .i-play,
+.tour-toggle[data-state="paused"] .i-pause { display: none; }
+
+/* Οι 4 μικρές φωτογραφίες: διαλέγουν κτίριο, η χρυσή γραμμή δείχνει τον χρόνο. */
+.tour-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+.tour-thumb {
+    position: relative;
+    padding: 0 0 8px;
+    border: 0;
+    background: none;
+    text-align: left;
+    color: var(--muted);
+    font: inherit;
+    font-size: .85rem;
+    cursor: pointer;
+}
+.tour-thumb img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--r-ctl);
+    opacity: .55;
+    transition: opacity .25s ease;
+}
+.tour-thumb span { display: block; margin-top: 6px; }
+.tour-thumb:hover img { opacity: .85; }
+.tour-thumb.is-active img { opacity: 1; }
+.tour-thumb.is-active { color: var(--ink); font-weight: 600; }
+.tour-thumb::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+@keyframes tourProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.tour-thumb.is-active::after { animation: tourProgress 6s linear both; }
+.hero-media.is-paused .tour-thumb.is-active::after { animation: none; transform: scaleX(1); }
+.hero-media.is-offscreen .tour-thumb.is-active::after { animation-play-state: paused; }
+
+@media (max-width: 900px) {
+    .hero { gap: 28px; padding-top: 24px; }
+    .tour-stage { aspect-ratio: 4 / 3.3; max-height: none; }
+    .tour-thumbs { gap: 6px; }
+    .tour-thumb { font-size: .78rem; }
+    .tour-caption { left: 16px; bottom: 14px; }
+}
+
+/* Λιγότερη κίνηση: χωρίς zoom, χωρίς είσοδο, χωρίς μπάρα χρόνου. */
+@media (prefers-reduced-motion: reduce) {
+    .hero .hero-content > *, .hero-media { animation: none; }
+    .tour-slide { transition: opacity .2s linear; }
+    .tour-slide.is-active img { animation: none; }
+    .tour-thumb.is-active::after { animation: none; transform: scaleX(1); }
+}
+
+/* Ενότητες: Didot στους τίτλους, χρυσό μόνο σε λεπτομέρειες. */
+.locations-header h2, .trust-section h2 { font-size: clamp(2rem, 3.4vw, 2.8rem); }
+.trust-steps .trust-item::before { background: none; color: var(--gold-text); font-family: var(--display); font-size: 2rem; width: auto; height: auto; top: 14px; left: 24px; }
+.trust-item, .trust-steps .trust-item { padding-top: 62px; }
+.property-info h3 { font-size: 1.2rem; }
+.sitefooter .footer-section h2, .sitefooter > h2 { font-family: var(--font) !important; font-weight: 700 !important; }
+.tour-thumb img { height: auto; }
+.hero #title { font-size: clamp(2.2rem, 3.7vw, 3.35rem); line-height: 1.08; max-width: 15ch; }
+.hero { align-items: start; }
+.hero .hero-content { padding-top: 24px; }
+@media (max-width: 900px) { .hero .hero-content { padding-top: 0; } .hero #title { font-size: clamp(2rem, 8.4vw, 2.6rem); } }
+@media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .locations-header h2, .trust-section h2 { line-height: 1.15; }
+}
+@media (max-width: 480px) {
+    .brand span { font-size: 1.02rem; }
+    .brand-mark { width: 28px; height: 28px; }
+    .site-header__inner { flex-wrap: wrap; }
+    .header-call { padding: 8px 12px; }
+}
+
+/* ============================================================
+   MANIFESTO (20/12/2026, skill motionsites-web-builder)
+   Μαύρη ζώνη με μεγάλο κείμενο Didot· οι λέξεις φωτίζονται στο scroll.
+   Το γκρι #8C867C στο #1C1C1C έχει αντίθεση πάνω από 4.5:1.
+   ============================================================ */
+.manifesto {
+    background: #1C1C1C;
+    color: #F4F1EA;
+    padding: clamp(88px, 12vw, 168px) 24px;
+    margin: 72px 0 0;
+    text-align: center;
+}
+.manifesto__text {
+    max-width: min(880px, 100%);
+    margin: 0 auto;
+    font-family: var(--display);
+    font-size: clamp(1.75rem, 3.6vw, 3rem);
+    line-height: 1.36;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    color: #F4F1EA;
+}
+.manifesto__text .fill-word { color: #8C867C; transition: color .45s ease; }
+.manifesto__text .fill-word.is-lit,
+.manifesto__text.is-filled { color: #F4F1EA; }
+.manifesto__link {
+    display: inline-block;
+    margin-top: 48px;
+    color: var(--gold-light);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 4px;
+}
+.manifesto__link:hover { color: #fff; }
+.manifesto + .trust-section { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) {
+    .manifesto__text .fill-word { transition: none; }
+}
+
+/* LCP (20/12): ο τίτλος και η φωτογραφία δεν ξεκινούν αόρατα, αλλιώς ο browser
+   τους μετρά ως «φορτωμένους» μόνο στο τέλος του εφέ. Κινούνται μόνο λίγο προς τα πάνω. */
+@keyframes heroRise { from { transform: translateY(14px); } to { transform: none; } }
+.hero .hero-content > h1, .hero-media { animation-name: heroRise; }
+
+/* ============================================================
+   uxslop 20/12 (72/100): λιγότερα στην πρώτη οθόνη, πιο εμφανής φόρμα,
+   όχι «πόλη φάντασμα», scroll χωρίς πληκτρολόγιο.
+   ============================================================ */
+/* Οι μικρές φωτογραφίες έγιναν λεπτές γραμμές πάνω στη μεγάλη φωτογραφία (σαν stories):
+   ένα πράγμα στην πρώτη οθόνη αντί για δύο. */
+.hero-media { position: relative; }
+.tour-thumbs {
+    position: absolute;
+    left: 20px; right: 64px; top: 20px;
+    margin: 0;
+    gap: 8px;
+    z-index: 2;
+}
+.tour-thumb {
+    background: none; border: 0; padding: 14px 0 6px; margin: 0;
+    color: rgba(255,255,255,.78); font-size: .8rem; font-weight: 500; text-align: left;
+    text-shadow: 0 1px 6px rgba(0,0,0,.55);
+    cursor: pointer; position: relative;
+}
+.tour-thumb span { margin: 0; }
+.tour-thumb.is-active { color: #fff; font-weight: 600; }
+.tour-thumb::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+    background: rgba(255,255,255,.35); border-radius: 2px;
+}
+.tour-thumb::after { top: 0; bottom: auto; height: 2px; background: var(--gold-light); }
+.tour-thumb:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.tour-stage::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 110px; z-index: 1; pointer-events: none;
+    background: linear-gradient(rgba(0,0,0,.42), transparent);
+}
+.tour-toggle { z-index: 3; }
+@media (max-width: 600px) {
+    .tour-thumbs { left: 14px; right: 56px; top: 14px; gap: 5px; }
+    .tour-thumb { font-size: .7rem; }
+}
+
+/* Πιο εμφανής φόρμα email: μεγαλύτερο πεδίο και κουμπί, σε πλαίσιο. */
+.hero .hero-waitlist {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--gold);
+    padding: 18px;
+    gap: 10px;
+    box-shadow: 0 12px 32px -18px rgba(28,28,28,.35);
+}
+.hero .hero-waitlist input[type="email"] { min-height: 56px; font-size: 1.05rem; }
+.hero .hero-waitlist button { min-height: 56px; font-size: 1.02rem; padding: 0 26px; }
+.hero .hero-rented-note { font-weight: 500; }
+
+/* Όταν όλα είναι νοικιασμένα: χωρίς σφραγίδα «Ενοικιασμένα» σε κάθε φωτογραφία και χωρίς
+   δεύτερο κουτί με το ίδιο μήνυμα. Ο τίτλος της ενότητας το λέει μία φορά. */
+body.all-rented .property-status-badge,
+body.all-rented #allRentedNotice { display: none; }
+
+/* Κάρτα με μία φωτογραφία: τίποτα για scroll (πριν ήταν περιοχή scroll χωρίς πληκτρολόγιο). */
+.carousel-track:not([tabindex]) { overflow: hidden; }

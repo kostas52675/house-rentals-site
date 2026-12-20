@@ -320,6 +320,21 @@ function setAllRentedMode(on) {
     if (!visitCta.dataset.origText) visitCta.dataset.origText = visitCta.textContent;
     visitCta.textContent = on ? 'Επικοινώνησε μαζί μας' : visitCta.dataset.origText;
   }
+  // uxslop 20/12: οι 4 κάρτες «Ενοικιασμένα» έμοιαζαν με «πόλη φάντασμα». Όταν όλα είναι
+  // νοικιασμένα, η ενότητα μιλά για τις περιοχές και για το τι κάνεις τώρα, όχι για το «όχι».
+  const locHeader = document.querySelector('.locations-header');
+  if (locHeader) {
+    const h = locHeader.querySelector('h2');
+    const p = locHeader.querySelector('p');
+    if (!locHeader.dataset.origTitle) {
+      locHeader.dataset.origTitle = h.textContent;
+      locHeader.dataset.origText = p.textContent;
+    }
+    h.textContent = on ? 'Διάλεξε την περιοχή σου' : locHeader.dataset.origTitle;
+    p.textContent = on
+      ? 'Πάτησε «Ειδοποίησέ με» στην περιοχή που θέλεις και σου στέλνουμε email τη μέρα που ελευθερώνεται ένα εκεί.'
+      : locHeader.dataset.origText;
+  }
   const tagline = document.querySelector('.hero-content .hero-tagline');
   let heroNote = document.getElementById('heroRentedNote');
   if (on && tagline && !heroNote) {
@@ -975,6 +990,9 @@ if (pageLocation) renderLocationPage(pageLocation);
 // δεν τρέχει τίποτα και η σελίδα φαίνεται κανονικά.
 // ============================================================
 (function cinematic() {
+  // 19/12/2026, νέος φωτεινός σχεδιασμός: κλειστό. Οι καλύτερες σελίδες ενοικίασης
+  // δείχνουν αμέσως φωτογραφίες και τιμές, χωρίς εισαγωγικά εφέ. Για επαναφορά: σβήσε το return.
+  return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!('IntersectionObserver' in window)) return;
   const root = document.documentElement;
