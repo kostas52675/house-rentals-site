@@ -944,3 +944,62 @@ h1, h2,
    τους μετρά ως «φορτωμένους» μόνο στο τέλος του εφέ. Κινούνται μόνο λίγο προς τα πάνω. */
 @keyframes heroRise { from { transform: translateY(14px); } to { transform: none; } }
 .hero .hero-content > h1, .hero-media { animation-name: heroRise; }
+
+/* ============================================================
+   uxslop 20/12 (72/100): λιγότερα στην πρώτη οθόνη, πιο εμφανής φόρμα,
+   όχι «πόλη φάντασμα», scroll χωρίς πληκτρολόγιο.
+   ============================================================ */
+/* Οι μικρές φωτογραφίες έγιναν λεπτές γραμμές πάνω στη μεγάλη φωτογραφία (σαν stories):
+   ένα πράγμα στην πρώτη οθόνη αντί για δύο. */
+.hero-media { position: relative; }
+.tour-thumbs {
+    position: absolute;
+    left: 20px; right: 64px; top: 20px;
+    margin: 0;
+    gap: 8px;
+    z-index: 2;
+}
+.tour-thumb {
+    background: none; border: 0; padding: 14px 0 6px; margin: 0;
+    color: rgba(255,255,255,.78); font-size: .8rem; font-weight: 500; text-align: left;
+    text-shadow: 0 1px 6px rgba(0,0,0,.55);
+    cursor: pointer; position: relative;
+}
+.tour-thumb span { margin: 0; }
+.tour-thumb.is-active { color: #fff; font-weight: 600; }
+.tour-thumb::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+    background: rgba(255,255,255,.35); border-radius: 2px;
+}
+.tour-thumb::after { top: 0; bottom: auto; height: 2px; background: var(--gold-light); }
+.tour-thumb:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.tour-stage::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 110px; z-index: 1; pointer-events: none;
+    background: linear-gradient(rgba(0,0,0,.42), transparent);
+}
+.tour-toggle { z-index: 3; }
+@media (max-width: 600px) {
+    .tour-thumbs { left: 14px; right: 56px; top: 14px; gap: 5px; }
+    .tour-thumb { font-size: .7rem; }
+}
+
+/* Πιο εμφανής φόρμα email: μεγαλύτερο πεδίο και κουμπί, σε πλαίσιο. */
+.hero .hero-waitlist {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--gold);
+    padding: 18px;
+    gap: 10px;
+    box-shadow: 0 12px 32px -18px rgba(28,28,28,.35);
+}
+.hero .hero-waitlist input[type="email"] { min-height: 56px; font-size: 1.05rem; }
+.hero .hero-waitlist button { min-height: 56px; font-size: 1.02rem; padding: 0 26px; }
+.hero .hero-rented-note { font-weight: 500; }
+
+/* Όταν όλα είναι νοικιασμένα: χωρίς σφραγίδα «Ενοικιασμένα» σε κάθε φωτογραφία και χωρίς
+   δεύτερο κουτί με το ίδιο μήνυμα. Ο τίτλος της ενότητας το λέει μία φορά. */
+body.all-rented .property-status-badge,
+body.all-rented #allRentedNotice { display: none; }
+
+/* Κάρτα με μία φωτογραφία: τίποτα για scroll (πριν ήταν περιοχή scroll χωρίς πληκτρολόγιο). */
+.carousel-track:not([tabindex]) { overflow: hidden; }
