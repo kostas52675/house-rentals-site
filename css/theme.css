@@ -899,3 +899,48 @@ h1, h2,
     .site-header__inner { flex-wrap: wrap; }
     .header-call { padding: 8px 12px; }
 }
+
+/* ============================================================
+   MANIFESTO (20/12/2026, skill motionsites-web-builder)
+   Μαύρη ζώνη με μεγάλο κείμενο Didot· οι λέξεις φωτίζονται στο scroll.
+   Το γκρι #8C867C στο #1C1C1C έχει αντίθεση πάνω από 4.5:1.
+   ============================================================ */
+.manifesto {
+    background: #1C1C1C;
+    color: #F4F1EA;
+    padding: clamp(88px, 12vw, 168px) 24px;
+    margin: 72px 0 0;
+    text-align: center;
+}
+.manifesto__text {
+    max-width: min(880px, 100%);
+    margin: 0 auto;
+    font-family: var(--display);
+    font-size: clamp(1.75rem, 3.6vw, 3rem);
+    line-height: 1.36;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    color: #F4F1EA;
+}
+.manifesto__text .fill-word { color: #8C867C; transition: color .45s ease; }
+.manifesto__text .fill-word.is-lit,
+.manifesto__text.is-filled { color: #F4F1EA; }
+.manifesto__link {
+    display: inline-block;
+    margin-top: 48px;
+    color: var(--gold-light);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 4px;
+}
+.manifesto__link:hover { color: #fff; }
+.manifesto + .trust-section { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) {
+    .manifesto__text .fill-word { transition: none; }
+}
+
+/* LCP (20/12): ο τίτλος και η φωτογραφία δεν ξεκινούν αόρατα, αλλιώς ο browser
+   τους μετρά ως «φορτωμένους» μόνο στο τέλος του εφέ. Κινούνται μόνο λίγο προς τα πάνω. */
+@keyframes heroRise { from { transform: translateY(14px); } to { transform: none; } }
+.hero .hero-content > h1, .hero-media { animation-name: heroRise; }

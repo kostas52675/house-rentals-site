@@ -88,3 +88,55 @@
 
   setPlaying(playing);
 })();
+
+// ============================================================
+// MANIFESTO (20/12/2026, skill motionsites-web-builder): οι λέξεις
+// περνούν από γκρι σε φωτεινό με τη σειρά ανάγνωσης, όσο η ενότητα
+// ανεβαίνει στην οθόνη. Αλλάζει μόνο μια κλάση όταν περνά ένα όριο,
+// όχι σε κάθε frame. Με «λιγότερη κίνηση» το κείμενο είναι ήδη φωτεινό.
+// ============================================================
+(function manifestoFill() {
+  const el = document.querySelector('[data-fill]');
+  if (!el) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    el.classList.add('is-filled');
+    return;
+  }
+  const words = el.textContent.trim().split(/\s+/);
+  el.textContent = '';
+  const spans = words.map((w, i) => {
+    const s = document.createElement('span');
+    s.className = 'fill-word';
+    s.textContent = w;
+    el.appendChild(s);
+    if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+    return s;
+  });
+  let lit = 0;
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const r = el.getBoundingClientRect();
+    const vh = window.innerHeight;
+    // 0 όταν η αρχή της παραγράφου είναι στο 85% της οθόνης, 1 όταν το τέλος της φτάσει στο 45%.
+    const start = vh * 0.85;
+    const end = vh * 0.45;
+    const p = Math.min(1, Math.max(0, (start - r.top) / (start - end + r.height)));
+    const n = Math.round(p * spans.length);
+    if (n === lit) return;
+    for (let i = Math.min(n, lit); i < Math.max(n, lit); i++) spans[i].classList.toggle('is-lit', i < n);
+    lit = n;
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      window.addEventListener('scroll', onScroll, { passive: true });
+      update();
+    } else {
+      window.removeEventListener('scroll', onScroll);
+      update();
+    }
+  }).observe(el);
+})();
