@@ -142,6 +142,12 @@ getUnitStatusOverrides().then((overrides) => {
   });
 });
 
+// «250€ έως 700€ τον μήνα», από τα πραγματικά δεδομένα πιο πάνω.
+function priceRangeText() {
+  const { min, max } = minMax(allUnits.map((u) => u.price));
+  return `${min}€ έως ${max}€ τον μήνα`;
+}
+
 function minMax(nums) {
   return { min: Math.min(...nums), max: Math.max(...nums) };
 }
@@ -187,13 +193,9 @@ function drawPropertyGrid(overrides) {
       notice.id = 'allRentedNotice';
       notice.className = 'all-rented-notice';
       const wa = 'https://wa.me/306944252287?text=' + encodeURIComponent('Γεια σας! Ψάχνω διαμέρισμα. Πότε ελευθερώνεται κάποιο;');
-      const areaLinks = Object.values(locations)
-        .map((loc) => `<a href="${loc.page}">${loc.name}</a>`)
-        .join(' · ');
       notice.innerHTML = `
-        <p class="all-rented-notice__title">Θες να μάθεις πρώτος όταν ελευθερωθεί ένα;</p>
-        <p><a href="#heroWaitlist">Άφησε το email σου</a> και σου στέλνουμε μήνυμα μόλις ελευθερωθεί ένα διαμέρισμα. Δες και τις περιοχές: ${areaLinks}</p>
-        <p>Ή ρώτα μας απευθείας πότε ελευθερώνεται το επόμενο:</p>
+        <p class="all-rented-notice__title">Αυτή τη στιγμή όλα τα διαμερίσματα είναι νοικιασμένα</p>
+        <p>Πάτησε «Ειδοποίησέ με» στην περιοχή που σε ενδιαφέρει και σου στέλνουμε email μόλις ελευθερωθεί ένα εκεί. Ή ρώτα μας απευθείας πότε ελευθερώνεται το επόμενο:</p>
         <p class="all-rented-notice__actions">
           <a class="hero-cta hero-cta--secondary" href="${wa}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Ρώτα στο WhatsApp</a>
           <a class="hero-cta" href="tel:+306944252287"><i class="fa-solid fa-phone" aria-hidden="true"></i> 694 425 2287</a>
@@ -229,7 +231,10 @@ function drawPropertyGrid(overrides) {
         <div class="property-info">
           <h3>${loc.name}</h3>
           <p class="property-specs">${locationSummaryText(loc)}</p>
-          <button type="button" class="property-cta" data-href="${loc.page}">${availableCount === 0 ? 'Ειδοποίησέ με για αυτή την περιοχή' : 'Δες τα διαμερίσματα'}</button>
+          ${availableCount === 0
+            ? `<button type="button" class="property-cta" data-waitlist-unit="area:${key}" data-location-name="${loc.name}" data-unit-label="${loc.units.length === 1 ? 'Το διαμέρισμα' : `Όλα τα διαμερίσματα (${loc.units.length})`}"><i class="fa-regular fa-bell" aria-hidden="true"></i> Ειδοποίησέ με για ${loc.name}</button>
+               <a class="property-link" href="${loc.page}">Δες τιμές και τ.μ. ανά διαμέρισμα</a>`
+            : `<button type="button" class="property-cta" data-href="${loc.page}">Δες τα διαμερίσματα</button>`}
         </div>
       </article>`;
   }).join('');
@@ -321,7 +326,9 @@ function setAllRentedMode(on) {
     heroNote = document.createElement('p');
     heroNote.id = 'heroRentedNote';
     heroNote.className = 'hero-rented-note';
-    heroNote.textContent = 'Όλα είναι νοικιασμένα τώρα. Μάθε πρώτος όταν ελευθερωθεί ένα.';
+    // Πρώτα τι κερδίζει ο επισκέπτης (skill copywriting), μετά η κατάσταση και το αίτημα.
+    heroNote.innerHTML = `<span class="hero-rented-note__facts">${allUnits.length} διαμερίσματα · ${priceRangeText()} · χωρίς μεσιτικά</span>
+      Τώρα είναι όλα νοικιασμένα. Μάθε τη μέρα που ελευθερώνεται ένα.`;
     tagline.after(heroNote);
   } else if (!on && heroNote) {
     heroNote.remove();
@@ -348,6 +355,7 @@ function buildHeroWaitlistForm() {
     <input id="heroWaitlistEmail" type="email" name="email" required autocomplete="email" placeholder="Το email σου">
     <p class="waitlist-hidden-field" aria-hidden="true"><label>Μην το συμπληρώσεις <input type="text" name="botField" tabindex="-1" autocomplete="off"></label></p>
     <button type="submit">Ειδοποίησέ με</button>
+    <p class="hero-waitlist__hint">Μόνο ένα email όταν ελευθερωθεί διαμέρισμα. Διαγραφή με ένα πάτημα.</p>
     <p class="hero-waitlist__msg" role="status" aria-live="polite"></p>`;
   const msg = form.querySelector('.hero-waitlist__msg');
   const btn = form.querySelector('button');
@@ -378,7 +386,7 @@ function buildHeroWaitlistForm() {
 }
 
 function bindCardCta(card) {
-  const cta = card.querySelector('.property-cta');
+  const cta = card.querySelector('.property-cta[data-href]');
   if (cta) {
     cta.addEventListener('click', () => {
       window.location.href = cta.dataset.href;
@@ -392,11 +400,17 @@ function bindCardCta(card) {
 // τις σελίδες (ilioupoli/argyroupoli/kormpi/vyronas), άρα τα
 // νούμερα προέρχονται πάντα από το ίδιο σημείο.
 // ============================================================
+// 19/12: η σελίδα σχεδιάζεται αμέσως από τα στατικά δεδομένα και ξανά μόλις
+// απαντήσει ο server (πριν έμενε κενή μέχρι την απάντηση).
 async function renderLocationPage(key) {
-  const loc = locations[key];
-  if (!loc) return;
-
+  if (!locations[key]) return;
+  drawLocationPage(key, {});
   const overrides = await getUnitStatusOverrides();
+  if (Object.keys(overrides).length) drawLocationPage(key, overrides);
+}
+
+function drawLocationPage(key, overrides) {
+  const loc = locations[key];
   const liveUnits = unitsWithStatusOverrides(loc, key, overrides);
 
   document.title = `${loc.name} - Ενοικιάσεις Διαμερισμάτων`;
@@ -416,6 +430,22 @@ async function renderLocationPage(key) {
 
   const summaryEl = document.getElementById('locationSummary');
   if (summaryEl) summaryEl.textContent = locationSummaryText(loc);
+
+  // Όλα νοικιασμένα στην περιοχή: ένα κουμπί για όλη την περιοχή, ήδη στην πρώτη οθόνη.
+  const heroInfo = document.querySelector('.location-hero-info');
+  let areaCta = document.getElementById('areaWaitlistCta');
+  const allRentedHere = liveUnits.every((u) => u.rented);
+  if (heroInfo && allRentedHere && !areaCta) {
+    areaCta = document.createElement('div');
+    areaCta.id = 'areaWaitlistCta';
+    areaCta.className = 'location-hero-cta';
+    areaCta.innerHTML = `
+      <p>${liveUnits.length === 1 ? 'Είναι νοικιασμένο τώρα.' : 'Είναι όλα νοικιασμένα τώρα.'} Σου στέλνουμε email τη μέρα που ελευθερώνεται ${liveUnits.length === 1 ? 'ξανά' : 'ένα'}.</p>
+      <button type="button" class="hero-cta" data-waitlist-unit="area:${key}" data-location-name="${loc.name}" data-unit-label="${liveUnits.length === 1 ? 'Το διαμέρισμα' : `Όλα τα διαμερίσματα (${liveUnits.length})`}">Ειδοποίησέ με για ${loc.name}</button>`;
+    heroInfo.appendChild(areaCta);
+  } else if (!allRentedHere && areaCta) {
+    areaCta.remove();
+  }
 
   const grid = document.getElementById('unitsGrid');
   if (grid) {
@@ -444,7 +474,7 @@ async function renderLocationPage(key) {
       return `
         <article class="unit-card${isBest ? ' unit-card--best' : ''}${u.rented ? ' unit-card--rented' : ''}" id="${unitAnchor}">
           ${badge}
-          <div class="unit-thumb" style="background-image: url('${loc.photo}')" aria-hidden="true"></div>
+          ${u.photo ? `<div class="unit-thumb" style="background-image: url('${u.photo}')" aria-hidden="true"></div>` : '' /* όταν έρθουν φωτογραφίες εσωτερικού: photo: '...' στο διαμέρισμα */}
           <div class="unit-body">
             <h3 class="unit-floor">${floorLabel}</h3>
             <div class="unit-stats">
@@ -468,7 +498,7 @@ async function renderLocationPage(key) {
   }
 
   const mapEl = document.getElementById('locationMap');
-  if (mapEl) {
+  if (mapEl && !mapEl.getAttribute('src')) {
     if (loc.coords) {
       mapEl.src = `https://www.google.com/maps?q=${loc.coords.lat},${loc.coords.lng}&z=17&output=embed`;
     } else {
