@@ -20,8 +20,9 @@
     <meta name="twitter:card" content="summary_large_image">
     <script src="https://kit.fontawesome.com/932a3871a1.js" crossorigin="anonymous" defer></script>
     <link rel="stylesheet" href="/css/houseSite.css?v=20261219-sk">
-    <link rel="stylesheet" href="/css/theme.css?v=20261219-light">
+    <link rel="stylesheet" href="/css/theme.css?v=20261220">
     <link rel="preload" as="image" href="/assets/images/argyroupoliHome.webp" imagesrcset="/assets/images/argyroupoliHome-480.webp 480w, /assets/images/argyroupoliHome.webp 890w" imagesizes="(max-width: 900px) 92vw, 46vw" fetchpriority="high">
+    <link rel="preload" href="/assets/fonts/gfsdidot-greek.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/commissioner-greek.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/commissioner-latin.woff2" as="font" type="font/woff2" crossorigin>
     <!-- Στοιχεία επιχείρησης για τη Google (μόνο αληθινά στοιχεία από τη σελίδα). -->
@@ -72,7 +73,6 @@
     </header>
     <section class="hero" aria-labelledby="title">
         <div class="hero-content">
-            <p class="hero-eyebrow">Αθήνα · απευθείας από τον ιδιοκτήτη</p>
             <h1 id="title">Διαμερίσματα για ενοικίαση, απευθείας από την οικογένεια που τα έχει</h1>
             <p class="hero-tagline">Ηλιούπολη, Αργυρούπολη, Κόρμπι και Βύρωνας. Βλέπεις τιμή, τετραγωνικά και όροφο για κάθε διαμέρισμα. Χωρίς μεσιτικά.</p>
             <div class="hero-actions">
@@ -97,15 +97,40 @@
                 </div> 
             </form>
         </div>
-        <div class="hero-media">
-            <figure class="hero-photo hero-photo--main">
-                <img src="/assets/images/argyroupoliHome.webp" srcset="/assets/images/argyroupoliHome-480.webp 480w, /assets/images/argyroupoliHome.webp 890w" sizes="(max-width: 900px) 92vw, 46vw" alt="Η πολυκατοικία μας στην Αργυρούπολη" width="890" height="896" fetchpriority="high">
-                <figcaption>Αργυρούπολη</figcaption>
-            </figure>
-            <figure class="hero-photo"><img src="/assets/images/vyronasHome-480.webp" alt="Η πολυκατοικία μας στον Βύρωνα" width="480" height="556" loading="lazy"><figcaption>Βύρωνας</figcaption></figure>
-            <figure class="hero-photo"><img src="/assets/images/kormpiHome-480.webp" alt="Το κτίριό μας στο Κόρμπι" width="480" height="301" loading="lazy"><figcaption>Κόρμπι</figcaption></figure>
-            <figure class="hero-photo"><img src="/assets/images/front-photo1-480.webp" alt="Η πολυκατοικία μας στην Ηλιούπολη" width="480" height="352" loading="lazy"><figcaption>Ηλιούπολη</figcaption></figure>
-            <p class="hero-badge"><strong>0€</strong> μεσιτικά · 11 διαμερίσματα · 4 περιοχές</p>
+        <div class="hero-media" data-tour>
+            <div class="tour-stage">
+                <div class="tour-slide is-active" id="tour-slide-0" role="tabpanel" aria-label="Αργυρούπολη">
+                    <img src="/assets/images/argyroupoliHome.webp" srcset="/assets/images/argyroupoliHome-480.webp 480w, /assets/images/argyroupoliHome.webp 890w" sizes="(max-width: 900px) 92vw, 40vw" alt="Η πολυκατοικία μας στην Αργυρούπολη" width="890" height="896" fetchpriority="high">
+                    <p class="tour-caption"><span class="tour-area">Αργυρούπολη</span><span class="tour-addr">Θήρας 98</span></p>
+                </div>
+                <div class="tour-slide" id="tour-slide-1" role="tabpanel" aria-label="Βύρωνας" aria-hidden="true">
+                    <img data-src="/assets/images/vyronasHome.webp" alt="Η πολυκατοικία μας στον Βύρωνα" decoding="async">
+                    <p class="tour-caption"><span class="tour-area">Βύρωνας</span><span class="tour-addr">Μεσολογγίου 41</span></p>
+                </div>
+                <div class="tour-slide" id="tour-slide-2" role="tabpanel" aria-label="Κόρμπι" aria-hidden="true">
+                    <img data-src="/assets/images/kormpiHome.webp" alt="Το κτίριό μας στο Κόρμπι" decoding="async">
+                    <p class="tour-caption"><span class="tour-area">Κόρμπι</span><span class="tour-addr">25ης Μαρτίου, Βάρη</span></p>
+                </div>
+                <div class="tour-slide" id="tour-slide-3" role="tabpanel" aria-label="Ηλιούπολη" aria-hidden="true">
+                    <img data-src="/assets/images/front-photo1.webp" alt="Η πολυκατοικία μας στην Ηλιούπολη" decoding="async">
+                    <p class="tour-caption"><span class="tour-area">Ηλιούπολη</span><span class="tour-addr">Ζακύνθου 15</span></p>
+                </div>
+                <button type="button" class="tour-toggle" aria-label="Παύση της περιήγησης" data-state="playing"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>
+            </div>
+            <div class="tour-thumbs" role="tablist" aria-label="Τα κτίρια μας">
+                <button type="button" class="tour-thumb is-active" role="tab" aria-selected="true" aria-controls="tour-slide-0" data-i="0">
+                    <img src="/assets/images/argyroupoliHome-480.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span>Αργυρούπολη</span>
+                </button>
+                <button type="button" class="tour-thumb" role="tab" aria-selected="false" aria-controls="tour-slide-1" data-i="1">
+                    <img src="/assets/images/vyronasHome-480.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span>Βύρωνας</span>
+                </button>
+                <button type="button" class="tour-thumb" role="tab" aria-selected="false" aria-controls="tour-slide-2" data-i="2">
+                    <img src="/assets/images/kormpiHome-480.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span>Κόρμπι</span>
+                </button>
+                <button type="button" class="tour-thumb" role="tab" aria-selected="false" aria-controls="tour-slide-3" data-i="3">
+                    <img src="/assets/images/front-photo1-480.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span>Ηλιούπολη</span>
+                </button>
+            </div>
         </div>
     </section>
     <main id="main" tabindex="-1">
@@ -171,5 +196,6 @@
     </div>
 </footer>
     <script src="/js/houseSite.js?v=20261219-sk"></script>
+    <script src="/js/hero-tour.js?v=20261220" defer></script>
 </body>
 </html>
